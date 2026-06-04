@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>Zevitech Outreach Portal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f0f2ff;--w:#ffffff;--sf:#f7f8ff;--bo:#e2e8ff;
+  --pr:#4361ee;--pl:#eef0ff;--pr2:#3730a3;
+  --gr:#06d6a0;--gl:#e6faf5;--gr2:#059669;
+  --or:#ff6b35;--ol:#fff2ee;
+  --re:#ef233c;--rl:#fff0f2;
+  --bl:#4cc9f0;--bll:#edfaff;
+  --pu:#7209b7;--pul:#f5e6ff;
+  --ye:#ffd60a;--yl:#fffbe6;
+  --pi:#f72585;--pil:#ffe6f3;
+  --te:#4cc9f0;--tl:#edfaff;
+  --tx:#1a1a2e;--t2:#4a4a68;--mu:#9999bb;
+  --mo:'Courier New',monospace;
+  --fn:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --r12:12px;--r10:10px;--r8:8px;--r6:6px;
+  --sh:0 2px 8px rgba(67,97,238,.08),0 1px 3px rgba(0,0,0,.04);
+  --sh2:0 4px 20px rgba(67,97,238,.15);
+}
+body{background:var(--bg);color:var(--tx);font-family:var(--fn);font-size:14px;min-height:100vh;overflow-x:hidden}
+
+/* APP LAYOUT */
+.app{display:flex;min-height:100vh}
+.sidebar{width:260px;flex-shrink:0;background:linear-gradient(160deg,#1a1a2e 0%,#16213e 60%,#0f3460 100%);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100;transition:transform .3s ease}
+.main{flex:1;margin-left:260px;min-height:100vh;overflow-y:auto}
+.page-wrap{padding:24px;max-width:1200px}
+
+/* SIDEBAR */
+.logo-area{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo-row{display:flex;align-items:center;gap:11px}
+.logo-ico{width:40px;height:40px;background:linear-gradient(135deg,var(--pr),var(--pi));border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 4px 12px rgba(67,97,238,.4)}
+.logo-text .logo-name{font-size:16px;font-weight:800;color:#fff;letter-spacing:-.3px}
+.logo-text .logo-sub{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1.2px;margin-top:1px}
+
+.camp-strip{display:flex;flex-wrap:wrap;gap:4px;padding:12px 14px;background:rgba(0,0,0,.2);border-bottom:1px solid rgba(255,255,255,.06)}
+.ct{padding:5px 9px;border-radius:7px;cursor:pointer;font-size:11px;font-weight:700;color:rgba(255,255,255,.5);transition:all .15s;border:1.5px solid transparent;white-space:nowrap}
+.ct:hover{color:#fff;background:rgba(255,255,255,.1)}
+.ct.active{color:#fff;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.2)}
+
+.nav{padding:12px 10px;flex:1}
+.nav-section{padding:8px 10px 5px;font-size:10px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1.2px;font-weight:700;margin-top:8px}
+.ni{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;color:rgba(255,255,255,.6);font-size:13px;font-weight:600;border-radius:10px;margin-bottom:2px;transition:all .15s;position:relative}
+.ni:hover{color:#fff;background:rgba(255,255,255,.08)}
+.ni.active{color:#fff;background:linear-gradient(135deg,rgba(67,97,238,.5),rgba(114,9,183,.3));box-shadow:0 2px 10px rgba(67,97,238,.2)}
+.ni .icon{width:20px;text-align:center;font-size:15px;flex-shrink:0}
+.nbadge{color:#fff;border-radius:20px;padding:2px 7px;font-size:10px;font-weight:800;margin-left:auto}
+
+.sfoot{padding:14px 16px;border-top:1px solid rgba(255,255,255,.08)}
+.sfoot-status{display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.6);font-weight:600;margin-bottom:3px}
+.sfoot-txt{font-size:10px;color:rgba(255,255,255,.3)}
+.status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-on{background:#06d6a0;box-shadow:0 0 6px #06d6a0}
+.dot-off{background:#9999bb}
+
+/* HAMBURGER MENU */
+.hamburger{display:none;position:fixed;top:16px;left:16px;z-index:200;width:40px;height:40px;background:var(--pr);border-radius:10px;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:18px;box-shadow:var(--sh2)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+
+/* PAGES */
+.pg{display:none}
+.pg.active{display:block}
+
+/* PAGE HEADER */
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.pt{font-size:22px;font-weight:800;letter-spacing:-.5px;color:var(--tx)}
+.ps{font-size:13px;color:var(--mu);margin-top:3px}
+
+/* HERO */
+.hero{border-radius:18px;padding:24px;margin-bottom:20px;color:#fff;position:relative;overflow:hidden}
+.hero-main{background:linear-gradient(135deg,var(--pr2) 0%,var(--pr) 40%,var(--pi) 100%)}
+.hero::after{content:'';position:absolute;right:-30px;bottom:-30px;width:200px;height:200px;background:rgba(255,255,255,.05);border-radius:50%}
+.hero::before{content:'';position:absolute;right:100px;top:-20px;width:100px;height:100px;background:rgba(255,255,255,.05);border-radius:50%}
+.hero-title{font-size:18px;font-weight:800;margin-bottom:4px;position:relative}
+.hero-sub{font-size:12px;opacity:.75;margin-bottom:16px;position:relative}
+.hero-stats{display:flex;gap:24px;flex-wrap:wrap;position:relative}
+.hs-item{}
+.hs-val{font-size:22px;font-weight:800;font-family:var(--mo)}
+.hs-label{font-size:10px;opacity:.6;text-transform:uppercase;letter-spacing:.8px;margin-top:1px}
+
+/* STATS GRID */
+.stats-row{display:grid;gap:12px;margin-bottom:18px}
+.s4{grid-template-columns:repeat(4,1fr)}
+.s3{grid-template-columns:repeat(3,1fr)}
+.stat-card{background:var(--w);border-radius:var(--r12);padding:16px;box-shadow:var(--sh);border:1px solid var(--bo);transition:transform .2s,box-shadow .2s}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.stat-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px}
+.stat-label{font-size:11px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.stat-val{font-size:24px;font-weight:800;font-family:var(--mo)}
+
+/* CARDS */
+.card{background:var(--w);border-radius:var(--r12);padding:18px;box-shadow:var(--sh);border:1px solid var(--bo);margin-bottom:14px}
+.card-title{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:14px;color:var(--tx)}
+.card-ico{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+/* FORM */
+.fr{margin-bottom:12px}
+.fl{font-size:11px;color:var(--t2);margin-bottom:5px;display:block;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.fi{width:100%;background:var(--sf);border:2px solid var(--bo);border-radius:var(--r8);padding:10px 13px;color:var(--tx);font-size:14px;outline:none;font-family:var(--fn);transition:all .2s;font-weight:500;-webkit-appearance:none}
+.fi:focus{border-color:var(--pr);background:var(--w);box-shadow:0 0 0 3px rgba(67,97,238,.1)}
+.fi::placeholder{color:var(--mu)}
+textarea.fi{resize:vertical;min-height:180px;font-family:var(--mo);font-size:13px;line-height:1.8}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 18px;border-radius:var(--r8);font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .15s;font-family:var(--fn);white-space:nowrap;min-height:40px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:active:not(:disabled){transform:scale(.97)}
+.bp{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;box-shadow:0 3px 10px rgba(67,97,238,.3)}
+.bp:hover:not(:disabled){box-shadow:0 5px 16px rgba(67,97,238,.4);transform:translateY(-1px)}
+.bgn{background:linear-gradient(135deg,var(--gr),var(--gr2));color:#fff;box-shadow:0 3px 10px rgba(6,214,160,.3)}
+.bgn:hover:not(:disabled){box-shadow:0 5px 16px rgba(6,214,160,.4);transform:translateY(-1px)}
+.bor{background:linear-gradient(135deg,var(--or),#e55100);color:#fff}
+.bre{background:linear-gradient(135deg,var(--re),#c0000f);color:#fff}
+.bpu{background:linear-gradient(135deg,var(--pu),#4a0080);color:#fff}
+.bbl{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff}
+.bou{background:transparent;color:var(--t2);border:2px solid var(--bo)}
+.bou:hover:not(:disabled){border-color:var(--pr);color:var(--pr);background:var(--pl)}
+.bsm{padding:7px 13px;font-size:12px;min-height:34px}
+.bxs{padding:5px 9px;font-size:11px;min-height:30px}
+
+/* TAGS */
+.tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.tg{background:var(--pl);color:var(--pr)}.tgg{background:var(--gl);color:var(--gr2)}.tgo{background:var(--ol);color:var(--or)}.tgr{background:var(--rl);color:var(--re)}.tgb{background:var(--bll);color:#0077aa}.tggy{background:#f0f0f5;color:#666}.tgpu{background:var(--pul);color:var(--pu)}.tgt{background:var(--tl);color:#0077aa}.tgpi{background:var(--pil);color:var(--pi)}.tgye{background:var(--yl);color:#996600}
+
+/* ALERTS */
+.al{padding:12px 14px;border-radius:var(--r8);font-size:13px;margin-bottom:12px;display:flex;align-items:flex-start;gap:9px;font-weight:500;line-height:1.5}
+.als{background:var(--gl);border:2px solid #a7f3d0;color:#065f46}
+.ale{background:var(--rl);border:2px solid #fecaca;color:#991b1b}
+.ali{background:var(--bll);border:2px solid #bae6fd;color:#075985}
+.alw{background:var(--yl);border:2px solid #fde68a;color:#92400e}
+
+/* ROWS */
+.sr{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:2px solid var(--bo)}
+.sr:last-child{border-bottom:none}
+.tog{width:40px;height:23px;background:var(--bo);border-radius:12px;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;display:inline-block}
+.tog.on{background:var(--gr)}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;background:#fff;border-radius:50%;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.tog.on::after{transform:translateX(17px)}
+
+/* CAMPAIGN CARDS */
+.camp-card{background:var(--w);border:2px solid var(--bo);border-radius:var(--r12);padding:14px;margin-bottom:10px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px}
+.camp-card:hover{border-color:var(--pr);box-shadow:var(--sh2);transform:translateX(4px)}
+.camp-ico{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+
+/* PREVIEW BOX */
+.ep{background:var(--sf);border:2px solid var(--bo);border-radius:var(--r10);padding:14px;font-size:13px;line-height:1.9;font-family:var(--mo);color:var(--t2);max-height:200px;overflow-y:auto;margin-top:8px}
+.ep-subj{color:var(--pr);font-weight:700;margin-bottom:9px;font-size:13px;font-family:var(--fn);padding-bottom:8px;border-bottom:2px solid var(--bo)}
+
+/* VAR CHIPS */
+.vc{display:inline-flex;align-items:center;background:var(--bll);color:#0077aa;border:2px solid #bae6fd;border-radius:6px;padding:3px 8px;font-size:11px;font-family:var(--mo);cursor:pointer;margin:3px;font-weight:600;transition:all .15s}
+.vc:hover{background:#0077aa;color:#fff;border-color:#0077aa}
+
+/* UPLOAD ZONE */
+.uz{border:3px dashed var(--bo);border-radius:var(--r12);padding:28px;text-align:center;cursor:pointer;transition:all .2s;position:relative;background:var(--sf)}
+.uz:hover{border-color:var(--pr);background:var(--pl)}
+.uz input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+
+/* TABLE */
+.tw{overflow:auto;border-radius:var(--r8);border:2px solid var(--bo)}
+.mh2{max-height:280px}.mh3{max-height:380px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:var(--sf);padding:9px 11px;text-align:left;color:var(--t2);border-bottom:2px solid var(--bo);position:sticky;top:0;white-space:nowrap;font-weight:700;text-transform:uppercase;font-size:10px;letter-spacing:.4px}
+td{padding:8px 11px;border-bottom:1px solid var(--bo);color:var(--tx);white-space:nowrap;font-family:var(--mo);font-size:12px}
+tr:hover td{background:var(--sf)}
+tr:last-child td{border-bottom:none}
+
+/* DOMAIN CARDS */
+.dc{background:var(--sf);border:2px solid var(--bo);border-radius:var(--r10);padding:14px;margin-bottom:9px;transition:all .2s}
+.dc-active{border-color:var(--gr);background:var(--gl)}
+.dc-maxed{border-color:var(--re);background:var(--rl)}
+.dc-paused{opacity:.6}
+.dpb{height:6px;background:var(--bo);border-radius:3px;overflow:hidden;margin-top:8px}
+.dpbf{height:100%;border-radius:3px;transition:width .3s}
+
+/* WARM BADGE */
+.wb{display:inline-flex;align-items:center;background:var(--pul);color:var(--pu);border-radius:5px;padding:2px 7px;font-size:10px;font-weight:700;margin-left:4px}
+
+/* SAVE BADGE */
+.sbadge{display:inline-flex;align-items:center;gap:4px;background:var(--gl);color:var(--gr2);border:1.5px solid #a7f3d0;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700}
+
+/* LIVE TRACKER */
+.lf-item{display:flex;align-items:center;gap:9px;padding:9px 12px;border-bottom:1px solid var(--bo);font-size:12px;animation:slideIn .2s ease}
+@keyframes slideIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.lf-item:last-child{border-bottom:none}
+.lf-ico{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;font-weight:800}
+.lf-box{max-height:320px;overflow-y:auto;border:2px solid var(--bo);border-radius:var(--r8)}
+
+/* TAB BAR */
+.tabs{display:flex;gap:3px;background:var(--sf);padding:4px;border-radius:var(--r8);border:2px solid var(--bo);overflow-x:auto;margin-bottom:14px}
+.ttab{padding:7px 12px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700;border:none;background:transparent;color:var(--mu);transition:all .15s;font-family:var(--fn);white-space:nowrap;flex-shrink:0}
+.ttab.active{background:var(--w);color:var(--pr);box-shadow:var(--sh)}
+
+/* PROGRESS */
+.prog-wrap{background:var(--pl);border:2px solid #c7d2fe;border-radius:var(--r12);padding:16px;margin-top:12px}
+.prog-bar-bg{height:12px;background:#c7d2fe;border-radius:6px;overflow:hidden;margin:8px 0}
+.prog-bar-fill{height:100%;background:linear-gradient(90deg,var(--pr),var(--pi),var(--gr));border-radius:6px;width:0%;transition:width .15s}
+
+/* COUNTERS */
+.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.counter-box{text-align:center;border-radius:var(--r10);padding:12px}
+.counter-val{font-size:26px;font-weight:800;font-family:var(--mo)}
+.counter-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+
+/* SMS LOCKED */
+.sms-box{background:linear-gradient(135deg,#f0f2ff,#eff6ff);border:3px dashed #c7d2fe;border-radius:18px;padding:36px;text-align:center}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .page-wrap{padding:16px;padding-top:68px}
+  .hamburger{display:flex}
+  .overlay.active{display:block}
+  .s4{grid-template-columns:repeat(2,1fr)}
+  .g2{grid-template-columns:1fr}
+  .hero-stats{gap:16px}
+  .counter-grid{grid-template-columns:repeat(2,1fr)}
+  .camp-strip .ct{font-size:10px;padding:4px 7px}
+}
+@media(max-width:480px){
+  .s4,.s3{grid-template-columns:repeat(2,1fr)}
+  .stats-row.s4{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- HAMBURGER -->
+<div class="hamburger" id="hamburger" onclick="toggleSidebar()">&#9776;</div>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="app">
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="logo-area">
+    <div class="logo-row">
+      <div class="logo-ico">Z</div>
+      <div class="logo-text"><div class="logo-name">Zevitech</div><div class="logo-sub">Outreach Portal v2</div></div>
+    </div>
+  </div>
+  <div class="camp-strip">
+    <div class="ct active" id="ct-shopify" onclick="setCamp('shopify',this)">&#x1F6D2; Shopify</div>
+    <div class="ct" id="ct-amazon" onclick="setCamp('amazon',this)">&#x1F4E6; Amazon</div>
+    <div class="ct" id="ct-bundle" onclick="setCamp('bundle',this)">&#x1F3E2; Bundle</div>
+    <div class="ct" id="ct-gads" onclick="setCamp('gads',this)">&#x1F4CA; G.Ads</div>
+    <div class="ct" id="ct-aisales" onclick="setCamp('aisales',this)">&#x1F916; AI Sales</div>
+  </div>
+  <div class="nav">
+    <div class="nav-section">Main</div>
+    <div class="ni active" id="ni-dashboard" onclick="nav('dashboard')"><span class="icon">&#x1F4CA;</span> Dashboard</div>
+    <div class="ni" id="ni-compose" onclick="nav('compose')"><span class="icon">&#x2709;</span> Compose &amp; Send</div>
+    <div class="ni" id="ni-leads" onclick="nav('leads')"><span class="icon">&#x1F465;</span> Leads <span class="nbadge" style="background:var(--or)" id="nv-leads">0</span></div>
+    <div class="ni" id="ni-domains" onclick="nav('domains')"><span class="icon">&#x1F310;</span> Domains <span class="nbadge" style="background:var(--gr2)" id="nv-doms">0</span></div>
+    <div class="nav-section">Tracking</div>
+    <div class="ni" id="ni-live" onclick="nav('live')"><span class="icon">&#x1F4E1;</span> Live Tracker</div>
+    <div class="ni" id="ni-history" onclick="nav('history')"><span class="icon">&#x1F4C5;</span> History <span class="nbadge" style="background:var(--bl)" id="nv-hist">0</span></div>
+    <div class="ni" id="ni-reports" onclick="nav('reports')"><span class="icon">&#x1F4C8;</span> Reports</div>
+    <div class="nav-section">Tools</div>
+    <div class="ni" id="ni-sms" onclick="nav('sms')"><span class="icon">&#x1F4F1;</span> SMS <span class="nbadge" style="background:#475569">Soon</span></div>
+    <div class="ni" id="ni-settings" onclick="nav('settings')"><span class="icon">&#x2699;</span> Settings</div>
+  </div>
+  <div class="sfoot">
+    <div class="sfoot-status"><span class="status-dot" id="sys-dot"></span><span id="sys-st">Loading...</span></div>
+    <div class="sfoot-txt" id="save-t">Auto-saved</div>
+    <div class="sfoot-txt">zevitech.com</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+<div class="page-wrap">
+
+<!-- ======== DASHBOARD ======== -->
+<div class="pg active" id="pg-dashboard">
+  <div class="ph">
+    <div><div class="pt" id="dash-title">Dashboard &#x1F4CA;</div><div class="ps">5 active campaigns &middot; All data saved permanently</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn bou bsm" onclick="nav('leads')">&#x1F4C2; Upload Leads</button>
+      <button class="btn bp" onclick="nav('compose')">&#x1F680; Launch Campaign</button>
+    </div>
+  </div>
+  <div class="hero hero-main">
+    <div class="hero-title">Zevitech Outreach Portal</div>
+    <div class="hero-sub">5 Campaigns &middot; Domain Rotation &middot; Spam Check &middot; Live Tracker &middot; Permanent Memory</div>
+    <div class="hero-stats">
+      <div class="hs-item"><div class="hs-val" id="h-leads">0</div><div class="hs-label">Total Leads</div></div>
+      <div class="hs-item"><div class="hs-val" id="h-sent">0</div><div class="hs-label">Emails Sent</div></div>
+      <div class="hs-item"><div class="hs-val" id="h-camps">0</div><div class="hs-label">Campaigns</div></div>
+      <div class="hs-item"><div class="hs-val" id="h-doms">0</div><div class="hs-label">Domains</div></div>
+    </div>
+  </div>
+  <div class="stats-row s4">
+    <div class="stat-card"><div class="stat-ico" style="background:var(--pl)">&#x1F465;</div><div class="stat-label">Total Leads</div><div class="stat-val" id="s-leads">0</div></div>
+    <div class="stat-card"><div class="stat-ico" style="background:var(--gl)">&#x2705;</div><div class="stat-label">Sent</div><div class="stat-val" style="color:var(--gr2)" id="s-sent">0</div></div>
+    <div class="stat-card"><div class="stat-ico" style="background:var(--rl)">&#x274C;</div><div class="stat-label">Failed</div><div class="stat-val" style="color:var(--re)" id="s-fail">0</div></div>
+    <div class="stat-card"><div class="stat-ico" style="background:var(--ol)">&#x1F310;</div><div class="stat-label">Domains</div><div class="stat-val" style="color:var(--or)" id="s-doms">0</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title"><div class="card-ico" style="background:var(--pl)">&#x1F4E7;</div> Quick Launch</div>
+      <div class="camp-card" onclick="setCamp('shopify',document.getElementById('ct-shopify'));nav('compose')"><div class="camp-ico" style="background:var(--pl)">&#x1F6D2;</div><div style="flex:1"><div style="font-weight:800;font-size:14px">Shopify / E-Commerce</div><div style="font-size:12px;color:var(--mu)">Shopify store owners &middot; High conversion</div></div><span class="tag tg" id="cl-shopify">0</span></div>
+      <div class="camp-card" onclick="setCamp('amazon',document.getElementById('ct-amazon'));nav('compose')"><div class="camp-ico" style="background:#fff3e0">&#x1F4E6;</div><div style="flex:1"><div style="font-weight:800;font-size:14px">Amazon Marketing</div><div style="font-size:12px;color:var(--mu)">Amazon sellers &middot; High intent</div></div><span class="tag tgo" id="cl-amazon">0</span></div>
+      <div class="camp-card" onclick="setCamp('bundle',document.getElementById('ct-bundle'));nav('compose')"><div class="camp-ico" style="background:var(--pul)">&#x1F3E2;</div><div style="flex:1"><div style="font-weight:800;font-size:14px">Business Bundle</div><div style="font-size:12px;color:var(--mu)">New businesses &middot; Full brand kit</div></div><span class="tag tgpu" id="cl-bundle">0</span></div>
+      <div class="camp-card" onclick="setCamp('gads',document.getElementById('ct-gads'));nav('compose')"><div class="camp-ico" style="background:var(--tl)">&#x1F4CA;</div><div style="flex:1"><div style="font-weight:800;font-size:14px">Google Ads</div><div style="font-size:12px;color:var(--mu)">Businesses running ads &middot; PPC audit</div></div><span class="tag tgt" id="cl-gads">0</span></div>
+      <div class="camp-card" onclick="setCamp('aisales',document.getElementById('ct-aisales'));nav('compose')"><div class="camp-ico" style="background:var(--pil)">&#x1F916;</div><div style="flex:1"><div style="font-weight:800;font-size:14px">AI Sales Representative</div><div style="font-size:12px;color:var(--mu)">Any business &middot; Highest ticket &#x1F525;</div></div><span class="tag tgpi" id="cl-aisales">0</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="card-ico" style="background:var(--gl)">&#x1F6E1;</div> System Status <span class="sbadge" style="margin-left:auto">&#x1F4BE; Saved</span></div>
+      <div class="sr"><span style="font-weight:600">Leads in memory</span><span class="tag tg" id="d-leads">0</span></div>
+      <div class="sr"><span style="font-weight:600">With email address</span><span class="tag tgg" id="d-email">0</span></div>
+      <div class="sr"><span style="font-weight:600">Domains active</span><span class="tag tgo" id="d-doms">0</span></div>
+      <div class="sr"><span style="font-weight:600">Daily capacity</span><span class="tag tgb" id="d-cap">0/day</span></div>
+      <div class="sr"><span style="font-weight:600">Railway server</span><span id="d-srv"></span></div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn bou bsm" onclick="nav('leads')">&#x1F4C2; Upload</button>
+        <button class="btn bou bsm" onclick="nav('domains')">&#x1F310; Domains</button>
+        <button class="btn bp bsm" onclick="nav('compose')">&#x1F680; Send</button>
+        <button class="btn bre bsm" onclick="clearAllData()">&#x1F5D1; Clear</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== COMPOSE ======== -->
+<div class="pg" id="pg-compose">
+  <div class="ph"><div><div class="pt">Compose &amp; Send &#x2709;</div><div class="ps">Spam check &middot; DNC filter &middot; Domain rotation &middot; Auto-saves</div></div></div>
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="card-title"><div class="card-ico" style="background:var(--pl)">&#x270F;</div> Email Template <span class="sbadge" style="margin-left:auto">Auto-saved</span></div>
+        <div class="g2" style="margin-bottom:12px">
+          <div class="fr" style="margin-bottom:0"><label class="fl">From Name <span style="color:var(--mu)">(optional)</span></label><input class="fi" id="c-fn" placeholder="Your Name - Zevitech" oninput="saveTpl()"></div>
+          <div class="fr" style="margin-bottom:0"><label class="fl">From Email <span style="color:var(--mu)">(optional)</span></label><input class="fi" id="c-fe" placeholder="you@zevitech.com" oninput="saveTpl()"></div>
+        </div>
+        <div class="fr"><label class="fl">Reply-To <span style="color:var(--mu)">(optional)</span></label><input class="fi" id="c-rt" placeholder="replies@zevitech.com" oninput="saveTpl()"></div>
+        <div class="fr"><label class="fl">Subject Line</label><input class="fi" id="c-subj" oninput="saveTpl();updatePreview()"></div>
+        <div class="fr"><label class="fl">Email Body</label><textarea class="fi" id="c-body" oninput="saveTpl();updatePreview()"></textarea></div>
+        <div style="margin-bottom:12px">
+          <label class="fl" style="margin-bottom:6px">Insert Variable</label>
+          <div>
+            <span class="vc" onclick="insertVar('first_name')">{{first_name}}</span>
+            <span class="vc" onclick="insertVar('company_name')">{{company_name}}</span>
+            <span class="vc" onclick="insertVar('industry')">{{industry}}</span>
+            <span class="vc" onclick="insertVar('pain_point')">{{pain_point}}</span>
+            <span class="vc" onclick="insertVar('portfolio_link')">{{portfolio_link}}</span>
+          </div>
+        </div>
+        <button class="btn bou bsm" onclick="loadTemplate()">&#x1F504; Reload Default Template</button>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-title"><div class="card-ico" style="background:var(--gl)">&#x1F441;</div> Live Preview</div>
+        <div style="font-size:12px;color:var(--mu)">Shows personalized for first lead</div>
+        <div class="ep"><div class="ep-subj" id="pv-subj">Select a template to preview</div><div id="pv-body" style="color:var(--t2)">Preview appears here.</div></div>
+        <button class="btn bou bsm" style="margin-top:9px;width:100%" onclick="updatePreview()">&#x1F504; Refresh Preview</button>
+      </div>
+      <div class="card">
+        <div class="card-title"><div class="card-ico" style="background:var(--ol)">&#x1F680;</div> Launch Campaign</div>
+        <div id="c-alert"></div>
+        <div class="sr"><span style="font-weight:600">Campaign</span><span class="tag tg" id="cc-camp">Shopify</span></div>
+        <div class="sr"><span style="font-weight:600">Leads with email</span><span class="tag tgg" id="cc-leads">0</span></div>
+        <div class="sr"><span style="font-weight:600">Domains ready</span><span class="tag tgo" id="cc-doms">0</span></div>
+        <div class="fr" style="margin-top:12px"><label class="fl">Batch Size</label>
+          <select class="fi" id="c-batch">
+            <option value="50">50 - Quick test</option>
+            <option value="100">100 - Small batch</option>
+            <option value="500" selected>500 - Normal</option>
+            <option value="1000">1,000 - Large</option>
+            <option value="99999">All leads with email</option>
+          </select>
+        </div>
+        <button class="btn bgn" style="width:100%;font-size:15px;padding:14px" id="send-btn" onclick="preSend()">&#x1F680; Check &amp; Launch Campaign</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== LEADS ======== -->
+<div class="pg" id="pg-leads">
+  <div class="ph"><div><div class="pt">Leads &#x1F465;</div><div class="ps">Upload CSV &middot; Append files &middot; All data saved permanently in browser</div></div></div>
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;background:var(--w);border-radius:var(--r12);padding:14px;border:2px solid var(--bo);box-shadow:var(--sh);flex-wrap:wrap">
+    <div style="flex:1;min-width:150px"><div style="font-weight:800;font-size:14px" id="leads-title">No leads loaded</div><div style="font-size:12px;color:var(--mu);margin-top:2px" id="leads-sub">Upload CSV to begin</div></div>
+    <button class="btn bp bsm" onclick="document.getElementById('csv-append').click()">&#x2795; Add More</button>
+    <input type="file" id="csv-append" accept=".csv" style="display:none" onchange="handleCSV(this,true)">
+    <button class="btn bou bsm" onclick="document.getElementById('csv-replace').click()">&#x1F4C2; Replace All</button>
+    <input type="file" id="csv-replace" accept=".csv" style="display:none" onchange="handleCSV(this,false)">
+    <button class="btn bre bsm" onclick="clearLeads()">&#x1F5D1; Clear</button>
+  </div>
+  <div class="stats-row s3" id="lead-stats" style="display:none">
+    <div style="text-align:center;background:var(--w);border-radius:var(--r12);padding:16px;border:2px solid var(--bo);box-shadow:var(--sh)"><div style="font-size:26px;font-weight:800;color:var(--pr);font-family:var(--mo)" id="ls-total">0</div><div style="font-size:11px;font-weight:700;color:var(--pr);text-transform:uppercase;letter-spacing:.5px;margin-top:3px">Total Leads</div></div>
+    <div style="text-align:center;background:var(--w);border-radius:var(--r12);padding:16px;border:2px solid var(--bo);box-shadow:var(--sh)"><div style="font-size:26px;font-weight:800;color:var(--gr2);font-family:var(--mo)" id="ls-email">0</div><div style="font-size:11px;font-weight:700;color:var(--gr2);text-transform:uppercase;letter-spacing:.5px;margin-top:3px">With Email</div></div>
+    <div style="text-align:center;background:var(--w);border-radius:var(--r12);padding:16px;border:2px solid var(--bo);box-shadow:var(--sh)"><div style="font-size:26px;font-weight:800;color:var(--bl);font-family:var(--mo)" id="ls-phone">0</div><div style="font-size:11px;font-weight:700;color:var(--bl);text-transform:uppercase;letter-spacing:.5px;margin-top:3px">With Phone</div></div>
+  </div>
+  <div class="card" id="leads-table-card" style="display:none">
+    <div class="card-title" style="justify-content:space-between"><span>Lead List - Saved Permanently</span><button class="btn bp bsm" onclick="nav('compose')">&#x1F680; Send Emails</button></div>
+    <div id="leads-table-body"></div>
+  </div>
+  <div class="card" id="leads-upload-card">
+    <div class="card-title">&#x1F4C2; Upload CSV</div>
+    <div class="uz"><input type="file" accept=".csv" onchange="handleCSV(this,false)"><div style="font-size:36px;margin-bottom:10px;opacity:.4">&#x2601;</div><div style="font-size:15px;font-weight:700;margin-bottom:5px"><span style="color:var(--pr)">Click to upload</span> or drag &amp; drop</div><div style="font-size:12px;color:var(--mu)">Columns: first_name, company_name, email, phone, industry, campaign (shopify/amazon/bundle/gads/aisales)</div></div>
+    <div style="margin-top:14px;padding:14px;background:var(--sf);border-radius:var(--r10);border:2px solid var(--bo);font-size:12px;color:var(--t2);line-height:2">
+      <strong style="color:var(--tx)">Lead Sources per Campaign:</strong><br>
+      &#x1F6D2; Shopify: BuiltWith.com, Commerce Inspector, Apollo.io &middot;
+      &#x1F4E6; Amazon: Jungle Scout, Helium 10 &middot;
+      &#x1F3E2; Bundle: SOS filings, OpenCorporates &middot;
+      &#x1F4CA; G.Ads: SpyFu, SEMrush &middot;
+      &#x1F916; AI Sales: Google Maps, Yelp, Apollo.io (any local business)
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title" style="justify-content:space-between"><span><span style="margin-right:6px">&#x1F6AB;</span> DNC List <span class="tag tgr" style="margin-left:6px" id="dnc-count">0</span></span><div style="display:flex;gap:7px"><button class="btn bou bsm" onclick="addToDNC()">&#x2795; Add</button><button class="btn bou bsm" onclick="exportDNC()">&#x1F4E5; Export</button></div></div>
+    <div id="dnc-list-body"><div style="text-align:center;padding:16px;color:var(--mu);font-size:13px">No DNC entries yet</div></div>
+  </div>
+</div>
+
+<!-- ======== DOMAINS ======== -->
+<div class="pg" id="pg-domains">
+  <div class="ph"><div><div class="pt">Domain Rotation &#x1F310;</div><div class="ps">Auto-warmup &middot; 70% daily limit &middot; Smart delay per domain</div></div><button class="btn bp" onclick="toggleAddDom()">&#x2795; Add Domain</button></div>
+  <div id="dom-alert" style="margin-bottom:12px"></div>
+  <div class="card" id="add-dom-form" style="display:none">
+    <div class="card-title">Add Domain / Subdomain</div>
+    <div class="g2">
+      <div class="fr"><label class="fl">Domain Name</label><input class="fi" id="nd-name" placeholder="mail1.zevitech.com"></div>
+      <div class="fr"><label class="fl">Mailgun API Key</label><input class="fi" type="password" id="nd-key" placeholder="key-xxxxxxxx"></div>
+      <div class="fr"><label class="fl">Domain Type</label><select class="fi" id="nd-type"><option value="sub">Subdomain - 1,400/day max</option><option value="main">Main Domain - 2,100/day max</option><option value="new">New Domain - start 50/day</option></select></div>
+      <div class="fr"><label class="fl">Auto-Warmup</label><select class="fi" id="nd-warmup"><option value="yes">Yes - increase automatically each week</option><option value="no">No - fixed limit</option></select></div>
+      <div class="fr"><label class="fl">Warmup Start Date</label><input class="fi" type="date" id="nd-start"></div>
+      <div class="fr"><label class="fl">Delay Between Emails</label><select class="fi" id="nd-delay"><option value="120">120s - Week 1 (new domain)</option><option value="60">60s - Week 2</option><option value="30">30s - Week 3</option><option value="20">20s - Week 4</option><option value="15" selected>15s - Recommended</option><option value="10">10s - Fast (warmed domain)</option></select></div>
+    </div>
+    <div style="display:flex;gap:8px"><button class="btn bp" onclick="addDomain()">&#x2795; Add Domain</button><button class="btn bou" onclick="document.getElementById('add-dom-form').style.display='none'">Cancel</button></div>
+  </div>
+  <div id="domains-list"></div>
+  <div class="card">
+    <div class="card-title">&#x1F525; Auto-Warmup Schedule</div>
+    <div class="tw mh2"><table><thead><tr><th>Week</th><th>Delay</th><th>Limit/Domain</th><th>4 Domains</th><th>6 Domains</th><th>8 Domains</th></tr></thead><tbody>
+      <tr><td>Week 1</td><td style="color:var(--re)">120s</td><td>200/day</td><td>800/day</td><td>1,200/day</td><td>1,600/day</td></tr>
+      <tr><td>Week 2</td><td style="color:var(--or)">60s</td><td>400/day</td><td>1,600/day</td><td>2,400/day</td><td>3,200/day</td></tr>
+      <tr><td>Week 3</td><td style="color:var(--or)">30s</td><td>800/day</td><td>3,200/day</td><td>4,800/day</td><td>6,400/day</td></tr>
+      <tr><td>Week 4</td><td style="color:var(--ye)">20s</td><td>1,200/day</td><td>4,800/day</td><td>7,200/day</td><td>9,600/day</td></tr>
+      <tr><td>Week 5</td><td style="color:var(--gr)">15s</td><td>1,600/day</td><td>6,400/day</td><td>9,600/day</td><td>12,800/day</td></tr>
+      <tr><td>Week 6+</td><td style="color:var(--gr)">10s</td><td>2,000/day</td><td>8,000/day</td><td>12,000/day</td><td><strong>16,000/day &#x1F680;</strong></td></tr>
+    </tbody></table></div>
+  </div>
+</div>
+
+<!-- ======== LIVE TRACKER ======== -->
+<div class="pg" id="pg-live">
+  <div class="ph"><div><div class="pt">Live Tracker &#x1F4E1;</div><div class="ps">Real-time send status &middot; Event log &middot; One-click reply marking</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn bou bsm" id="pause-btn" style="display:none" onclick="togglePause()">&#x23F8; Pause</button>
+      <button class="btn bre bsm" id="stop-btn" style="display:none" onclick="stopSend()">&#x23F9; Stop</button>
+      <button class="btn bou bsm" onclick="clearEventLog()">&#x1F5D1; Clear Log</button>
+    </div>
+  </div>
+  <div class="card" style="background:linear-gradient(135deg,#f8f9ff,#fff)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+      <div><div style="font-size:16px;font-weight:800" id="live-name">No campaign running</div><div style="font-size:13px;color:var(--mu);margin-top:3px" id="live-sub">Launch a campaign from Compose &amp; Send</div></div>
+    </div>
+    <div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--pr);margin-bottom:5px"><span>Progress</span><span id="big-pct">0%</span></div>
+      <div class="prog-bar-bg"><div class="prog-bar-fill" id="big-bar"></div></div>
+    </div>
+    <div class="counter-grid">
+      <div class="counter-box" style="background:var(--gl)"><div class="counter-val" style="color:var(--gr2)" id="big-sent">0</div><div class="counter-label" style="color:var(--gr2)">Sent &#x2705;</div></div>
+      <div class="counter-box" style="background:var(--rl)"><div class="counter-val" style="color:var(--re)" id="big-fail">0</div><div class="counter-label" style="color:var(--re)">Failed &#x274C;</div></div>
+      <div class="counter-box" style="background:var(--bll)"><div class="counter-val" style="color:#0077aa" id="big-rem">0</div><div class="counter-label" style="color:#0077aa">Remaining</div></div>
+      <div class="counter-box" style="background:var(--pul)"><div class="counter-val" style="color:var(--pu)" id="big-eta">--</div><div class="counter-label" style="color:var(--pu)">ETA (min)</div></div>
+    </div>
+    <div style="background:var(--sf);border-radius:var(--r8);padding:11px;font-size:13px;display:flex;align-items:center;gap:10px;border:2px solid var(--bo)"><span style="font-size:16px">&#x1F4E1;</span><div id="live-dom-txt" style="color:var(--mu)">No domain active yet</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title" style="justify-content:space-between"><span><span style="margin-right:6px">&#x1F4CB;</span> Event Log</span><select class="fi bsm" style="width:130px;padding:6px 9px" id="log-filter" onchange="renderEventLog()"><option value="">All Events</option><option value="sent">Sent &#x2705;</option><option value="failed">Failed &#x274C;</option><option value="replied">Replied &#x1F4AC;</option></select></div>
+    <div class="lf-box" id="event-log-body"><div style="text-align:center;padding:32px;color:var(--mu);font-size:13px">&#x1F4E1; No events yet &mdash; launch a campaign</div></div>
+  </div>
+</div>
+
+<!-- ======== HISTORY ======== -->
+<div class="pg" id="pg-history">
+  <div class="ph"><div><div class="pt">Campaign History &#x1F4C5;</div><div class="ps">All campaigns saved permanently in your browser</div></div><button class="btn bre bsm" onclick="clearHistory()">&#x1F5D1; Clear</button></div>
+  <div class="stats-row s3">
+    <div style="text-align:center;background:var(--w);border-radius:var(--r12);padding:16px;border:2px solid var(--bo);box-shadow:var(--sh)"><div style="font-size:26px;font-weight:800;color:var(--pr);font-family:var(--mo)" id="ht-camps">0</div><div style="font-size:11px;font-weight:700;color:var(--pr);text-transform:uppercase;letter-spacing:.5px;margin-top:3px">Campaigns Run</div></div>
+    <div style="text-align:center;background:var(--w);border-radius:var(--r12);padding:16px;border:2px solid var(--bo);box-shadow:var(--sh)"><div style="font-size:26px;font-weight:800;color:var(--gr2);font-family:var(--mo)" id="ht-sent">0</div><div style="font-size:11px;font-weight:700;color:var(--gr2);text-transform:uppercase;letter-spacing:.5px;margin-top:3px">Total Sent</div></div>
+    <div style="text-align:center;background:var(--w);border-radius:var(--r12);padding:16px;border:2px solid var(--bo);box-shadow:var(--sh)"><div style="font-size:26px;font-weight:800;color:var(--re);font-family:var(--mo)" id="ht-fail">0</div><div style="font-size:11px;font-weight:700;color:var(--re);text-transform:uppercase;letter-spacing:.5px;margin-top:3px">Total Failed</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">&#x1F4CB; All Campaigns</div>
+    <div id="history-list"><div style="text-align:center;padding:32px;color:var(--mu)">&#x1F4C5; No campaigns yet</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">&#x26A1; Quick Lead Status</div>
+    <div style="font-size:13px;color:var(--mu);margin-bottom:11px">Mark recently contacted leads &mdash; one tap</div>
+    <div id="quick-status-list"><div style="text-align:center;padding:20px;color:var(--mu);font-size:13px">No leads contacted yet</div></div>
+  </div>
+</div>
+
+<!-- ======== REPORTS ======== -->
+<div class="pg" id="pg-reports">
+  <div class="ph"><div><div class="pt">Reports &#x1F4C8;</div><div class="ps">Delivery logs &middot; Open tracking &middot; Failed exports &middot; Rotation logs</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn bou bsm" onclick="loadReports()">&#x1F504; Refresh</button><button class="btn bou bsm" onclick="exportFailed()">&#x1F4E5; Export Failed CSV</button></div>
+  </div>
+  <div id="rep-alert" style="margin-bottom:12px"></div>
+  <div class="stats-row s4">
+    <div class="stat-card"><div class="stat-ico" style="background:var(--gl)">&#x2705;</div><div class="stat-label">Delivered</div><div class="stat-val" style="color:var(--gr2)" id="rp-sent">0</div></div>
+    <div class="stat-card"><div class="stat-ico" style="background:var(--pul)">&#x1F441;</div><div class="stat-label">Opened</div><div class="stat-val" style="color:var(--pu)" id="rp-open">0</div></div>
+    <div class="stat-card"><div class="stat-ico" style="background:var(--rl)">&#x274C;</div><div class="stat-label">Failed</div><div class="stat-val" style="color:var(--re)" id="rp-fail">0</div></div>
+    <div class="stat-card"><div class="stat-ico" style="background:var(--ol)">&#x26A0;</div><div class="stat-label">Bounced</div><div class="stat-val" style="color:var(--or)" id="rp-bounce">0</div></div>
+  </div>
+  <div class="card">
+    <div class="tabs"><button class="ttab active" id="rt-t-del" onclick="showRepTab('del',this)">&#x1F4EC; Delivery</button><button class="ttab" id="rt-t-opens" onclick="showRepTab('opens',this)">&#x1F441; Opens</button><button class="ttab" id="rt-t-failed" onclick="showRepTab('failed',this)">&#x274C; Failed</button><button class="ttab" id="rt-t-rotlogs" onclick="showRepTab('rotlogs',this)">&#x1F504; Rotation</button><button class="ttab" id="rt-t-webhook" onclick="showRepTab('webhook',this)">&#x1F517; Webhook</button></div>
+    <div id="rt-del"><div class="tw mh3"><table><thead><tr><th>Time</th><th>Name</th><th>Email</th><th>Campaign</th><th>Status</th></tr></thead><tbody id="tb-del"></tbody></table></div></div>
+    <div id="rt-opens" style="display:none"><div class="tw mh3"><table><thead><tr><th>Time</th><th>Email</th><th>Device</th></tr></thead><tbody id="tb-opens"></tbody></table></div></div>
+    <div id="rt-failed" style="display:none"><div style="display:flex;justify-content:flex-end;margin-bottom:9px"><button class="btn bou bsm" onclick="exportFailed()">&#x1F4E5; Download CSV</button></div><div class="tw mh3"><table><thead><tr><th>Time</th><th>Name</th><th>Email</th><th>Error</th></tr></thead><tbody id="tb-failed"></tbody></table></div></div>
+    <div id="rt-rotlogs" style="display:none"><div id="rot-logs-body"></div></div>
+    <div id="rt-webhook" style="display:none">
+      <div class="al ali"><div><strong>Setup Mailgun Webhook for open/click/bounce tracking:</strong><br><br>
+      1. Go to mailgun.com &rarr; Sending &rarr; Webhooks &rarr; Add Webhook<br>
+      2. Paste URL: <code id="wh-url" style="background:var(--pl);color:var(--pr);padding:2px 8px;border-radius:5px;font-family:var(--mo);font-size:12px">https://email-production-1729.up.railway.app/webhooks/mailgun</code><br>
+      3. Select: opened, clicked, failed, complained, unsubscribed<br>
+      4. Repeat for each domain/subdomain in Mailgun</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== SMS ======== -->
+<div class="pg" id="pg-sms">
+  <div class="ph"><div><div class="pt">SMS Marketing &#x1F4F1;</div><div class="ps">Twilio integration &mdash; activate when ready</div></div></div>
+  <div class="sms-box">
+    <div style="font-size:48px;margin-bottom:14px">&#x1F4F1;</div>
+    <div style="font-size:20px;font-weight:800;color:var(--pr);margin-bottom:8px">SMS Module &mdash; Coming Soon</div>
+    <div style="font-size:13px;color:var(--t2);margin-bottom:18px;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.8">Twilio integration pre-built and ready. Connect your credentials to activate bulk SMS with the same rotation, tracking, DNC and personalization as email.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:500px;margin:0 auto 18px;text-align:left;font-size:13px;color:var(--t2);line-height:2">
+      <div>&#x2705; Bulk SMS per campaign<br>&#x2705; Variable personalization<br>&#x2705; Twilio number rotation</div>
+      <div>&#x2705; Delivery + reply tracking<br>&#x2705; DNC shared with email<br>&#x2705; Same portal interface</div>
+    </div>
+    <div id="sms-alert" style="max-width:420px;margin:0 auto 12px"></div>
+    <div style="max-width:340px;margin:0 auto">
+      <div class="fr"><label class="fl">Twilio Account SID</label><input class="fi" id="tw-sid" placeholder="ACxxxxxxxxxxxxxxxx"></div>
+      <div class="fr"><label class="fl">Twilio Auth Token</label><input class="fi" type="password" id="tw-tok" placeholder="Your auth token"></div>
+      <div class="fr"><label class="fl">Twilio Phone Number</label><input class="fi" id="tw-ph" placeholder="+1xxxxxxxxxx"></div>
+    </div>
+    <button class="btn bp" onclick="saveTwilio()">&#x1F4BE; Save Credentials</button>
+  </div>
+</div>
+
+<!-- ======== SETTINGS ======== -->
+<div class="pg" id="pg-settings">
+  <div class="ph"><div><div class="pt">Settings &#x2699;</div><div class="ps">All settings auto-saved to browser permanently</div></div><span class="sbadge">&#x1F4BE; Auto-saved</span></div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title"><div class="card-ico" style="background:var(--pl)">&#x1F511;</div> Mailgun &amp; Server</div>
+      <div id="set-alert"></div>
+      <div class="fr"><label class="fl">Default API Key</label><input class="fi" type="password" id="s-apikey" oninput="autoSave()"></div>
+      <div class="fr"><label class="fl">Main Domain</label><input class="fi" id="s-domain" placeholder="zevitech.com" oninput="autoSave()"></div>
+      <div class="fr"><label class="fl">Railway Server URL</label><input class="fi" id="s-server" oninput="autoSave()"></div>
+      <div class="fr"><label class="fl">From Name <span style="color:var(--mu)">(optional)</span></label><input class="fi" id="s-fname" placeholder="Your Name - Zevitech" oninput="autoSave()"></div>
+      <div class="fr"><label class="fl">From Email <span style="color:var(--mu)">(optional)</span></label><input class="fi" id="s-femail" placeholder="you@zevitech.com" oninput="autoSave()"></div>
+      <div class="fr"><label class="fl">Reply-To <span style="color:var(--mu)">(optional)</span></label><input class="fi" id="s-replyto" placeholder="replies@zevitech.com" oninput="autoSave()"></div>
+      <div class="fr"><label class="fl">Phone <span style="color:var(--mu)">(optional)</span></label><input class="fi" id="s-phone" placeholder="+1 (xxx) xxx-xxxx" oninput="autoSave()"></div>
+      <div class="fr"><label class="fl">Portfolio URL <span style="color:var(--mu)">(optional)</span></label><input class="fi" id="s-portfolio" placeholder="https://zevitech.com/portfolio" oninput="autoSave()"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn bp bsm" onclick="saveSettings()">&#x1F4BE; Save Settings</button><button class="btn bou bsm" onclick="testServer()">&#x1F50C; Test Connection</button></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="card-ico" style="background:var(--ol)">&#x1F6E1;</div> Send Preferences</div>
+      <div class="sr"><div><div style="font-weight:700;font-size:14px">Spam check before send</div><div style="font-size:12px;color:var(--mu)">Block send if spam score too low</div></div><div class="tog on" id="tog-spam" onclick="toggleTog(this)"></div></div>
+      <div class="sr"><div><div style="font-weight:700;font-size:14px">Remove duplicate emails</div><div style="font-size:12px;color:var(--mu)">Skip duplicate email addresses on send</div></div><div class="tog on" id="tog-dupes" onclick="toggleTog(this)"></div></div>
+      <div class="sr"><div><div style="font-weight:700;font-size:14px">DNC filter on every send</div><div style="font-size:12px;color:var(--mu)">Auto-skip contacts in DNC list</div></div><div class="tog on" id="tog-dnc" onclick="toggleTog(this)"></div></div>
+      <div class="sr"><div><div style="font-weight:700;font-size:14px">Auto unsubscribe footer</div><div style="font-size:12px;color:var(--mu)">Add unsubscribe line to every email</div></div><div class="tog on" id="tog-unsub" onclick="toggleTog(this)"></div></div>
+      <div class="fr" style="margin-top:14px"><label class="fl">Minimum spam score to allow send</label>
+        <select class="fi" id="s-minscore" onchange="autoSave()">
+          <option value="60">60 &mdash; Lenient</option><option value="70">70 &mdash; Moderate</option><option value="75" selected>75 &mdash; Recommended</option><option value="80">80 &mdash; Strict</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end page-wrap -->
+</div><!-- end main -->
+</div><!-- end app -->
+
+<script>
+var leads=[],domains=[],dncList=[],deliveryLog=[],eventLog=[],rotLogs=[];
+var currentCamp='shopify',isSending=false,isPaused=false,sendStartTime=null,sendIdx=0,sendBatch=[];
+var serverEvents={opens:[],bounces:[],stats:{}};
+var cfg={apiKey:'',domain:'zevitech.com',serverUrl:'https://email-production-1729.up.railway.app',fromName:'',fromEmail:'',replyTo:'',phone:'',portfolio:'https://zevitech.com/portfolio'};
+var stats={sent:0,failed:0,campaigns:0};
+
+var TPLS={
+  shopify:{name:'Shopify / E-Commerce',
+    subject:'Quick question about {{company_name}}',
+    body:'Hi {{first_name}},\n\nI came across {{company_name}} and had to reach out. I noticed {{pain_point}} which is one of the most common reasons stores in the {{industry}} space lose 30-40% of potential sales.\n\nWe help e-commerce brands fix exactly this and increase conversions fast. Here is an example of our work: {{portfolio_link}}\n\nWould a free 10-minute store audit be useful? No pitch, just honest feedback on what is hurting your sales.\n\nBest,\nZevitech E-Commerce Team\nzevitech.com'},
+  amazon:{name:'Amazon Marketing',
+    subject:'{{first_name}} - your Amazon listing could rank higher',
+    body:'Hi {{first_name}},\n\nI found {{company_name}} on Amazon and noticed some opportunities that could significantly increase your sales.\n\nYour listing is missing several high-volume keywords that your top competitors are ranking for. This is costing you real money every single day.\n\nWe have helped Amazon sellers in the {{industry}} space grow revenue 3-4x within 90 days by optimizing listings and PPC campaigns.\n\nHappy to send you a free keyword gap analysis at no cost - just reply and I will put it together for you.\n\nBest,\nZevitech Amazon Team\nzevitech.com'},
+  bundle:{name:'Business Bundle',
+    subject:'Congrats on {{company_name}} - quick note',
+    body:'Hi {{first_name}},\n\nCongratulations on launching {{company_name}}! Starting a business is an exciting milestone.\n\nOne of the first things that helps new businesses win customers is a professional brand identity - logo, website, and social media presence all working together consistently.\n\nWe have helped over 500 businesses get their complete brand kit ready in under 2 weeks. See some recent examples here: {{portfolio_link}}\n\nWe have a Business Starter Package specifically designed for new businesses like yours. Interested in seeing what we would create for {{company_name}}?\n\nBest,\nZevitech Design Team\nzevitech.com'},
+  gads:{name:'Google Ads',
+    subject:'{{company_name}} Google Ads - quick observation',
+    body:'Hi {{first_name}},\n\nI ran a quick analysis on {{company_name}} and noticed {{pain_point}}.\n\nYour competitors are currently outranking you on your main keywords, which means you are paying more per click than you need to and losing leads to them every single day.\n\nWe reduced ad spend by 34% for a similar {{industry}} business while doubling their leads in 60 days.\n\nHappy to do a free 15-minute PPC audit and show you exactly where your budget is leaking.\n\nBest,\nZevitech Digital Team\nzevitech.com'},
+  aisales:{name:'AI Sales Representative',
+    subject:'{{company_name}} - are you using AI to book appointments?',
+    body:'Hi {{first_name}},\n\nQuick question - how much time does your team spend chasing leads and trying to book appointments?\n\nMost {{industry}} businesses lose 40-60% of potential clients simply because nobody followed up fast enough or consistently enough.\n\nWe build custom AI Sales Representatives that automatically contact your leads, follow up at the perfect time, handle objections, and book appointments directly into your calendar - 24 hours a day, 7 days a week, without any human involvement.\n\nA similar {{industry}} business we worked with went from 8 appointments per week to 31 in the first month.\n\nThe investment is custom based on your specific requirements and volume. I can put together a proposal for {{company_name}} in 24 hours.\n\nWorth a quick 15-minute call to see if this fits?\n\nBest,\nZevitech AI Solutions Team\nzevitech.com'}
+};
+
+var WARMUP=[{w:1,d:120,l:200},{w:2,d:60,l:400},{w:3,d:30,l:800},{w:4,d:20,l:1200},{w:5,d:15,l:1600},{w:6,d:10,l:2000}];
+var SPAM=['free offer','winner','congratulations','cash prize','earn money','make money','buy now','order now','limited time offer','act now','click here','cancel anytime','risk free','no obligation','incredible deal','double your income'];
+var campColors={shopify:'tg',amazon:'tgo',bundle:'tgpu',gads:'tgt',aisales:'tgpi'};
+
+function saveAll(){
+  try{localStorage.setItem('zv2_leads',JSON.stringify(leads));}catch(e){}
+  try{localStorage.setItem('zv2_doms',JSON.stringify(domains));}catch(e){}
+  try{localStorage.setItem('zv2_dnc',JSON.stringify(dncList));}catch(e){}
+  try{localStorage.setItem('zv2_cfg',JSON.stringify(cfg));}catch(e){}
+  try{localStorage.setItem('zv2_stats',JSON.stringify(stats));}catch(e){}
+  try{localStorage.setItem('zv2_dl',JSON.stringify(deliveryLog.slice(-2000)));}catch(e){}
+  try{localStorage.setItem('zv2_ev',JSON.stringify(eventLog.slice(-500)));}catch(e){}
+  try{localStorage.setItem('zv2_rl',JSON.stringify(rotLogs.slice(-100)));}catch(e){}
+  setTxt('save-t','Saved '+new Date().toLocaleTimeString());
+}
+
+function loadAll(){
+  try{var v=localStorage.getItem('zv2_leads');if(v)leads=JSON.parse(v);}catch(e){}
+  try{var v=localStorage.getItem('zv2_doms');if(v)domains=JSON.parse(v);}catch(e){}
+  try{var v=localStorage.getItem('zv2_dnc');if(v)dncList=JSON.parse(v);}catch(e){}
+  try{var v=localStorage.getItem('zv2_cfg');if(v){var p=JSON.parse(v);for(var k in p){if(p.hasOwnProperty(k))cfg[k]=p[k];}}}catch(e){}
+  try{var v=localStorage.getItem('zv2_stats');if(v)stats=JSON.parse(v);}catch(e){}
+  try{var v=localStorage.getItem('zv2_dl');if(v)deliveryLog=JSON.parse(v);}catch(e){}
+  try{var v=localStorage.getItem('zv2_ev');if(v)eventLog=JSON.parse(v);}catch(e){}
+  try{var v=localStorage.getItem('zv2_rl');if(v)rotLogs=JSON.parse(v);}catch(e){}
+}
+
+function toggleSidebar(){
+  var sb=document.getElementById('sidebar');var ov=document.getElementById('overlay');
+  if(sb){sb.classList.toggle('open');}
+  if(ov){ov.classList.toggle('active');}
+}
+
+function nav(id){
+  var pages=document.querySelectorAll('.pg');
+  for(var i=0;i<pages.length;i++)pages[i].classList.remove('active');
+  var navs=document.querySelectorAll('.ni');
+  for(var i=0;i<navs.length;i++)navs[i].classList.remove('active');
+  var page=document.getElementById('pg-'+id);
+  var navEl=document.getElementById('ni-'+id);
+  if(page)page.classList.add('active');
+  if(navEl)navEl.classList.add('active');
+  // Close sidebar on mobile
+  var sb=document.getElementById('sidebar');if(sb&&sb.classList.contains('open')){toggleSidebar();}
+  updateUI();
+  if(id==='compose'){loadTemplate();updatePreview();}
+  else if(id==='leads'){updateLeadsPage();renderDNC();}
+  else if(id==='domains')renderDomains();
+  else if(id==='live')renderEventLog();
+  else if(id==='history')renderHistory();
+  else if(id==='reports')loadReports();
+  else if(id==='settings')fillSettings();
+  else if(id==='sms'){try{if(cfg.twilio){setVal('tw-sid',cfg.twilio.sid||'');setVal('tw-tok',cfg.twilio.token||'');setVal('tw-ph',cfg.twilio.phone||'');}}catch(e){}}
+}
+
+function setCamp(name,el){
+  currentCamp=name;
+  var tabs=document.querySelectorAll('.ct');
+  for(var i=0;i<tabs.length;i++)tabs[i].classList.remove('active');
+  if(el)el.classList.add('active');
+  updateUI();
+  var cp=document.getElementById('pg-compose');
+  if(cp&&cp.classList.contains('active')){loadTemplate();updatePreview();}
+}
+
+function updateUI(){
+  var cl=getCampLeads(false);
+  var allEmail=0,allPhone=0;
+  for(var i=0;i<leads.length;i++){
+    if(leads[i].email&&leads[i].email.indexOf('@')>-1)allEmail++;
+    if(leads[i].phone&&leads[i].phone.length>9)allPhone++;
+  }
+  var today=new Date().toDateString();
+  for(var i=0;i<domains.length;i++){if(domains[i].lastReset!==today){domains[i].sentToday=0;domains[i].lastReset=today;}}
+  var activeDoms=0,cap=0;
+  for(var i=0;i<domains.length;i++){if(domains[i].active){activeDoms++;cap+=getEffLimit(domains[i]);}}
+  var ok=(cfg.apiKey&&cfg.domain)||domains.length>0;
+  setTxt('h-leads',leads.length.toLocaleString());
+  setTxt('h-sent',stats.sent.toLocaleString());
+  setTxt('h-camps',stats.campaigns);
+  setTxt('h-doms',domains.length);
+  setTxt('s-leads',cl.length.toLocaleString());
+  setTxt('s-sent',stats.sent.toLocaleString());
+  setTxt('s-fail',stats.failed.toLocaleString());
+  setTxt('s-doms',domains.length);
+  setTxt('d-leads',leads.length.toLocaleString());
+  setTxt('d-email',allEmail.toLocaleString());
+  setTxt('d-doms',activeDoms);
+  setTxt('d-cap',cap.toLocaleString()+'/day');
+  setTxt('nv-leads',leads.length>999?Math.floor(leads.length/1000)+'k':leads.length);
+  setTxt('nv-doms',domains.length);
+  setTxt('nv-hist',stats.campaigns);
+  var sEl=document.getElementById('d-srv');
+  if(sEl)sEl.innerHTML=ok?'<span class="tag tgg">Connected</span>':'<span class="tag tggy">Not configured</span>';
+  var dot=document.getElementById('sys-dot');
+  if(dot)dot.className='status-dot '+(ok?'dot-on':'dot-off');
+  var sts=document.getElementById('sys-st');
+  if(sts)sts.textContent=ok?(domains.length+' domains, '+leads.length+' leads'):'Configure Mailgun';
+  var t=TPLS[currentCamp];
+  setTxt('cc-camp',t?t.name:currentCamp);
+  setTxt('cc-leads',getCampLeads(true).length);
+  setTxt('cc-doms',activeDoms);
+  var camps=['shopify','amazon','bundle','gads','aisales'];
+  for(var i=0;i<camps.length;i++){
+    var cnt=0;for(var j=0;j<leads.length;j++){if(leads[j].campaign===camps[i])cnt++;}
+    setTxt('cl-'+camps[i],cnt);
+  }
+  var dt=document.getElementById('dash-title');
+  if(dt)dt.textContent=(t?t.name+' Campaign':'Dashboard');
+}
+
+function updateLeadsPage(){
+  var total=leads.length;
+  setTxt('leads-title',total>0?total.toLocaleString()+' leads saved in memory':'No leads loaded');
+  setTxt('leads-sub',total>0?'Data saved permanently in your browser':'Upload CSV to begin');
+  var sr=document.getElementById('lead-stats');
+  var tc=document.getElementById('leads-table-card');
+  var uc=document.getElementById('leads-upload-card');
+  if(total>0){
+    if(sr)sr.style.display='grid';
+    if(tc)tc.style.display='block';
+    if(uc)uc.style.display='none';
+    setTxt('ls-total',total.toLocaleString());
+    var em=0,ph=0;
+    for(var i=0;i<leads.length;i++){if(leads[i].email&&leads[i].email.indexOf('@')>-1)em++;if(leads[i].phone&&leads[i].phone.length>9)ph++;}
+    setTxt('ls-email',em.toLocaleString());
+    setTxt('ls-phone',ph.toLocaleString());
+    renderLeadsTable(leads.slice(0,15));
+  }else{
+    if(sr)sr.style.display='none';
+    if(tc)tc.style.display='none';
+    if(uc)uc.style.display='block';
+  }
+  setTxt('dnc-count',dncList.length);
+}
+
+function renderLeadsTable(rows){
+  var el=document.getElementById('leads-table-body');if(!el)return;
+  if(!rows.length){el.innerHTML='<div style="padding:20px;text-align:center;color:var(--mu)">No leads found</div>';return;}
+  var h='<div class="tw mh2"><table><thead><tr><th>Name</th><th>Company</th><th>Email</th><th>Campaign</th><th>Status</th></tr></thead><tbody>';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    h+='<tr><td>'+(r.first_name||'')+'</td><td>'+((r.company_name||'').substring(0,20))+'</td><td>'+((r.email||'').substring(0,28))+'</td><td><span class="tag '+(campColors[r.campaign]||'tggy')+'">'+(r.campaign||'none')+'</span></td><td><span class="tag '+sTag(r.status)+'">'+(r.status||'new')+'</span></td></tr>';
+  }
+  h+='</tbody></table></div><div style="font-size:12px;color:var(--mu);margin-top:7px">Showing '+rows.length+' of '+leads.length.toLocaleString()+' saved leads</div>';
+  el.innerHTML=h;
+}
+
+function sTag(s){var m={new:'tggy',contacted:'tgb',replied:'tgo',interested:'tgpu',won:'tgg',lost:'tgr'};return m[s]||'tggy';}
+
+function handleCSV(input,append){
+  var file=input.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var lines=e.target.result.split('\n');
+    if(lines.length<2)return;
+    var headers=lines[0].split(',');
+    for(var i=0;i<headers.length;i++)headers[i]=headers[i].trim().replace(/"/g,'').toLowerCase();
+    var newLeads=[];
+    for(var i=1;i<lines.length;i++){
+      if(!lines[i].trim())continue;
+      var vals=parseCSV(lines[i]);
+      if(vals.length<2)continue;
+      var obj={status:'new',addedDate:new Date().toISOString(),campaign:currentCamp};
+      for(var j=0;j<headers.length;j++)obj[headers[j]]=(vals[j]||'').trim().replace(/^"|"$/g,'');
+      if(obj.email||obj.first_name||obj.company_name)newLeads.push(obj);
+    }
+    if(append){for(var i=0;i<newLeads.length;i++)leads.push(newLeads[i]);}
+    else leads=newLeads;
+    saveAll();updateLeadsPage();updateUI();updatePreview();
+    showAlert('c-alert','Loaded '+leads.length.toLocaleString()+' leads - saved permanently in browser','als');
+    input.value='';
+  };
+  reader.readAsText(file);
+}
+
+function parseCSV(line){
+  var res=[],cur='',inQ=false;
+  for(var i=0;i<line.length;i++){
+    if(line[i]==='"'){inQ=!inQ;continue;}
+    if(line[i]===','&&!inQ){res.push(cur);cur='';continue;}
+    cur+=line[i];
+  }
+  res.push(cur);return res;
+}
+
+function clearLeads(){if(!confirm('Clear all leads?'))return;leads=[];saveAll();updateLeadsPage();updateUI();}
+
+function renderDNC(){
+  var el=document.getElementById('dnc-list-body');if(!el)return;
+  setTxt('dnc-count',dncList.length);
+  if(!dncList.length){el.innerHTML='<div style="text-align:center;padding:16px;color:var(--mu);font-size:13px">No DNC entries yet</div>';return;}
+  var h='';
+  for(var i=0;i<Math.min(dncList.length,30);i++){
+    h+='<div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:2px solid var(--bo);font-size:13px"><div style="flex:1;font-family:var(--mo)">'+dncList[i].email+'</div><span class="tag tgr">'+( dncList[i].reason||'Manual')+'</span><button class="btn bou bxs" onclick="rmDNC('+i+')">&#x2715;</button></div>';
+  }
+  if(dncList.length>30)h+='<div style="font-size:12px;color:var(--mu);padding:9px">...and '+(dncList.length-30)+' more</div>';
+  el.innerHTML=h;
+}
+
+function addToDNC(){var e=prompt('Email to add to DNC:');if(!e||e.indexOf('@')===-1)return;var ex=false;for(var i=0;i<dncList.length;i++){if(dncList[i].email===e){ex=true;break;}}if(!ex)dncList.push({email:e,reason:'Manual',addedDate:new Date().toISOString()});saveAll();renderDNC();updateUI();}
+function rmDNC(i){dncList.splice(i,1);saveAll();renderDNC();updateUI();}
+function exportDNC(){var csv='email,reason\n';for(var i=0;i<dncList.length;i++)csv+=dncList[i].email+','+(dncList[i].reason||'')+'\n';dlFile(csv,'zevitech_dnc.csv','text/csv');}
+
+function getWarmup(sd){if(!sd)return null;var d=Math.floor((new Date()-new Date(sd))/(1000*60*60*24));var w=Math.min(Math.floor(d/7)+1,6);for(var i=0;i<WARMUP.length;i++){if(WARMUP[i].w===w)return WARMUP[i];}return WARMUP[WARMUP.length-1];}
+function getEffLimit(d){if(d.warmup==='yes'&&d.startDate){var w=getWarmup(d.startDate);return w?w.l:d.limit;}return d.limit;}
+function getEffDelay(d){if(d.warmup==='yes'&&d.startDate){var w=getWarmup(d.startDate);return w?w.d*1000:d.delay*1000;}return d.delay*1000;}
+
+function toggleAddDom(){var f=document.getElementById('add-dom-form');if(!f)return;f.style.display=f.style.display==='none'?'block':'none';var sd=document.getElementById('nd-start');if(sd&&!sd.value)sd.value=new Date().toISOString().split('T')[0];}
+
+function addDomain(){
+  var name=(document.getElementById('nd-name').value||'').trim();
+  var key=(document.getElementById('nd-key').value||'').trim();
+  if(!name){showDomAlert('Enter a domain name','ale');return;}
+  if(!key){showDomAlert('Enter Mailgun API key for this domain','ale');return;}
+  for(var i=0;i<domains.length;i++){if(domains[i].name===name){showDomAlert('Domain already added','ale');return;}}
+  var lims={sub:1400,main:2100,new:50};var t=document.getElementById('nd-type').value;
+  domains.push({name:name,apiKey:key,limit:lims[t]||1400,sentToday:0,lastReset:new Date().toDateString(),delay:parseInt(document.getElementById('nd-delay').value||'15'),warmup:document.getElementById('nd-warmup').value||'yes',startDate:document.getElementById('nd-start').value||new Date().toISOString().split('T')[0],active:true});
+  saveAll();renderDomains();updateUI();
+  document.getElementById('nd-name').value='';document.getElementById('nd-key').value='';
+  document.getElementById('add-dom-form').style.display='none';
+  showDomAlert('Domain added: '+name,'als');
+}
+
+function removeDom(i){if(!confirm('Remove '+domains[i].name+'?'))return;domains.splice(i,1);saveAll();renderDomains();updateUI();}
+function toggleDom(i){domains[i].active=!domains[i].active;saveAll();renderDomains();updateUI();}
+function resetDom(i){domains[i].sentToday=0;domains[i].lastReset=new Date().toDateString();saveAll();renderDomains();updateUI();}
+
+function renderDomains(){
+  var el=document.getElementById('domains-list');if(!el)return;
+  if(!domains.length){
+    el.innerHTML='<div class="card" style="text-align:center;padding:40px"><div style="font-size:40px;margin-bottom:12px">&#x1F310;</div><div style="font-weight:800;font-size:16px;margin-bottom:6px">No domains yet</div><div style="font-size:13px;color:var(--mu);margin-bottom:16px">Add zevitech.com and subdomains to enable rotation</div><button class="btn bp" onclick="toggleAddDom()">&#x2795; Add First Domain</button></div>';
+    return;
+  }
+  var today=new Date().toDateString();var totalCap=0,totalSent=0;
+  var h='<div class="g2" style="margin-bottom:14px">';
+  for(var i=0;i<domains.length;i++){
+    var d=domains[i];
+    if(d.lastReset!==today){d.sentToday=0;d.lastReset=today;}
+    var lim=getEffLimit(d);var sent=d.sentToday||0;var pct=Math.min(100,Math.round(sent/lim*100));
+    var bc=pct>=100?'var(--re)':pct>=85?'var(--or)':'var(--gr)';
+    var ws=d.warmup==='yes'&&d.startDate?getWarmup(d.startDate):null;
+    var stTag=!d.active?'tggy':pct>=100?'tgr':pct>=85?'tgo':'tgg';
+    var stTxt=!d.active?'Paused':pct>=100?'Maxed':'Active';
+    var dcClass='dc '+(pct>=100?'dc-maxed':d.active?'dc-active':'dc-paused');
+    totalCap+=lim;totalSent+=sent;
+    h+='<div class="'+dcClass+'">';
+    h+='<div style="display:flex;align-items:flex-start;gap:9px;margin-bottom:9px"><div style="flex:1;min-width:0"><div style="font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+d.name+'</div>';
+    h+='<div style="font-size:12px;color:var(--t2);margin-top:2px">'+getEffDelay(d)/1000+'s delay &middot; '+lim.toLocaleString()+'/day'+(ws?' <span class="wb">Wk'+ws.w+'</span>':'')+'</div></div>';
+    h+='<span class="tag '+stTag+'">'+stTxt+'</span></div>';
+    h+='<div style="font-size:12px;font-family:var(--mo);color:var(--t2);margin-bottom:5px">'+sent.toLocaleString()+' / '+lim.toLocaleString()+' ('+pct+'%)</div>';
+    h+='<div class="dpb"><div class="dpbf" style="width:'+pct+'%;background:'+bc+'"></div></div>';
+    h+='<div style="display:flex;gap:7px;margin-top:10px;flex-wrap:wrap">';
+    h+='<button class="btn bou bxs" onclick="toggleDom('+i+')">'+(d.active?'&#x23F8; Pause':'&#x25B6; Enable')+'</button>';
+    h+='<button class="btn bou bxs" onclick="resetDom('+i+')">&#x1F504; Reset</button>';
+    h+='<button class="btn bre bxs" onclick="removeDom('+i+')">&#x1F5D1;</button></div></div>';
+  }
+  h+='</div>';
+  h+='<div class="card" style="background:var(--pl);border-color:#c7d2fe"><div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center">';
+  h+='<div><div style="font-size:11px;color:var(--pr);font-weight:700;text-transform:uppercase;letter-spacing:.5px">Total Capacity</div><div style="font-size:22px;font-weight:800;color:var(--pr);font-family:var(--mo)">'+totalCap.toLocaleString()+'/day</div></div>';
+  h+='<div><div style="font-size:11px;color:var(--gr2);font-weight:700;text-transform:uppercase;letter-spacing:.5px">Sent Today</div><div style="font-size:22px;font-weight:800;color:var(--gr2);font-family:var(--mo)">'+totalSent.toLocaleString()+'</div></div>';
+  h+='<div><div style="font-size:11px;color:var(--bl);font-weight:700;text-transform:uppercase;letter-spacing:.5px">Remaining</div><div style="font-size:22px;font-weight:800;color:var(--bl);font-family:var(--mo)">'+(totalCap-totalSent).toLocaleString()+'</div></div>';
+  h+='<button class="btn bou bsm" style="margin-left:auto" onclick="resetAllDoms()">&#x1F504; Reset All</button></div></div>';
+  el.innerHTML=h;
+}
+
+function resetAllDoms(){for(var i=0;i<domains.length;i++){domains[i].sentToday=0;domains[i].lastReset=new Date().toDateString();}saveAll();renderDomains();updateUI();}
+function showDomAlert(msg,cls){var el=document.getElementById('dom-alert');if(!el)return;el.innerHTML='<div class="al '+cls+'">'+msg+'</div>';if(cls==='als')setTimeout(function(){el.innerHTML='';},5000);}
+
+function loadTemplate(){
+  var saved=null;try{saved=localStorage.getItem('zv2_tpl_'+currentCamp);}catch(e){}
+  if(saved){var t=JSON.parse(saved);setVal('c-subj',t.subject||'');setVal('c-body',t.body||'');}
+  else{var tpl=TPLS[currentCamp];if(tpl){setVal('c-subj',tpl.subject);setVal('c-body',tpl.body);}}
+  setVal('c-fn',cfg.fromName||'');setVal('c-fe',cfg.fromEmail||'');setVal('c-rt',cfg.replyTo||'');
+  updatePreview();
+}
+
+function saveTpl(){try{localStorage.setItem('zv2_tpl_'+currentCamp,JSON.stringify({subject:getVal('c-subj'),body:getVal('c-body')}));}catch(e){}}
+
+function updatePreview(){
+  var cl=getCampLeads(false);var sample=null;
+  if(cl.length>0)sample=cl[0];
+  else sample={first_name:'John',company_name:'Sample Business',industry:'e-commerce',pain_point:'slow checkout process',portfolio_link:cfg.portfolio||'https://zevitech.com/portfolio'};
+  setTxt('pv-subj',rv(getVal('c-subj'),sample));
+  var pb=document.getElementById('pv-body');
+  if(pb)pb.innerHTML=rv(getVal('c-body'),sample).replace(/\n/g,'<br>');
+}
+
+function insertVar(v){var ta=document.getElementById('c-body');if(!ta)return;var s=ta.selectionStart,e=ta.selectionEnd;ta.value=ta.value.substring(0,s)+'{{'+v+'}}'+ta.value.substring(e);ta.focus();saveTpl();updatePreview();}
+function rv(text,c){return(text||'').replace(/\{\{(\w+)\}\}/g,function(m,k){return c[k]||m;});}
+
+function checkSpam(subj,body){
+  var score=100,issues=[];var full=(subj+' '+body).toLowerCase();
+  for(var i=0;i<SPAM.length;i++){if(full.indexOf(SPAM[i])>-1){score-=8;issues.push({t:'e',m:'Spam word: '+SPAM[i]});}}
+  var caps=(subj.match(/[A-Z]/g)||[]).length;
+  if(caps/Math.max(subj.length,1)>0.35){score-=12;issues.push({t:'e',m:'Too many capital letters in subject'});}
+  var exl=(full.match(/!/g)||[]).length;
+  if(exl>2){score-=8;issues.push({t:'w',m:'Too many exclamation marks ('+exl+')'});}
+  if(body.indexOf('{{first_name}}')>-1||body.indexOf('{{company_name}}')>-1){score=Math.min(100,score+8);issues.push({t:'g',m:'Personalization variables found - good!'});}
+  else{score-=5;issues.push({t:'w',m:'No personalization variables - add {{first_name}}'});}
+  if(body.length<100){score-=10;issues.push({t:'e',m:'Email body too short (min 100 chars)'});}
+  if(score<0)score=0;if(score>100)score=100;
+  return{score:score,issues:issues};
+}
+
+function getCampLeads(forSend){
+  var res=[];
+  for(var i=0;i<leads.length;i++){
+    var l=leads[i];
+    if(forSend&&(!l.email||l.email.indexOf('@')===-1))continue;
+    if(l.campaign&&l.campaign!==currentCamp)continue;
+    res.push(l);
+  }
+  if(forSend){
+    var td=document.getElementById('tog-dupes');
+    if(td&&td.classList.contains('on')){
+      var seen={};var r=[];
+      for(var i=0;i<res.length;i++){var k=res[i].email.toLowerCase();if(!seen[k]){seen[k]=1;r.push(res[i]);}}
+      res=r;
+    }
+    var tn=document.getElementById('tog-dnc');
+    if(tn&&tn.classList.contains('on')){
+      var r=[];
+      for(var i=0;i<res.length;i++){var in_=false;for(var j=0;j<dncList.length;j++){if(dncList[j].email===res[i].email){in_=true;break;}}if(!in_)r.push(res[i]);}
+      res=r;
+    }
+  }
+  return res;
+}
+
+function getAvailDoms(){
+  var today=new Date().toDateString();var res=[];
+  for(var i=0;i<domains.length;i++){
+    var d=domains[i];if(!d.active)continue;
+    if(d.lastReset!==today){d.sentToday=0;d.lastReset=today;}
+    if((d.sentToday||0)<getEffLimit(d))res.push(d);
+  }
+  res.sort(function(a,b){return(a.sentToday||0)-(b.sentToday||0);});return res;
+}
+
+function getNextDom(){var av=getAvailDoms();return av.length?av[0]:null;}
+
+function preSend(){
+  if(isSending)return;
+  var cl=getCampLeads(true);
+  if(!leads.length){showAlert('c-alert','Upload leads first','ale');return;}
+  if(!cl.length){showAlert('c-alert','No leads with email for this campaign','ale');return;}
+  if(!getAvailDoms().length&&(!cfg.apiKey||!cfg.domain)){showAlert('c-alert','No domains configured - add in Domains page','ale');return;}
+  var ts=document.getElementById('tog-spam');
+  if(ts&&ts.classList.contains('on')){
+    var res=checkSpam(getVal('c-subj'),getVal('c-body'));
+    var min=parseInt((document.getElementById('s-minscore')||{value:'75'}).value);
+    var col=res.score>=80?'var(--gr2)':res.score>=65?'var(--or)':'var(--re)';
+    var bg=res.score>=80?'var(--gl)':res.score>=65?'var(--ol)':'var(--rl)';
+    var bc=res.score>=80?'#a7f3d0':res.score>=65?'#fed7aa':'#fecaca';
+    var h='<div style="background:'+bg+';border:2px solid '+bc+';border-radius:10px;padding:14px;margin-bottom:11px">';
+    h+='<div style="display:flex;align-items:center;gap:13px;margin-bottom:10px">';
+    h+='<div style="width:54px;height:54px;border-radius:50%;border:4px solid '+col+';color:'+col+';display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;font-family:var(--mo);flex-shrink:0">'+res.score+'</div>';
+    h+='<div><div style="font-size:15px;font-weight:800;color:'+col+'">'+(res.score>=80?'Good - Ready to send':'Caution - Review issues')+'</div><div style="font-size:12px;color:var(--t2)">Spam score: '+res.score+'/100</div></div></div>';
+    for(var i=0;i<res.issues.length;i++){
+      var iss=res.issues[i];
+      h+='<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.05);font-size:13px">';
+      h+='<span style="color:'+(iss.t==='g'?'var(--gr2)':iss.t==='e'?'var(--re)':'var(--or)')+';font-weight:800;flex-shrink:0">'+(iss.t==='g'?'OK':iss.t==='e'?'Bad':'Warn')+'</span><div>'+iss.m+'</div></div>';
+    }
+    h+='</div>';
+    var al=document.getElementById('c-alert');if(al)al.innerHTML=h;
+    if(res.score<min){if(al)al.innerHTML+=('<div class="al ale">Score '+res.score+' is below minimum '+min+'. Fix issues above or <button class="btn bou bsm" onclick="startSend()">Send Anyway</button></div>');return;}
+    if(al)al.innerHTML+='<div class="al als">Spam check passed! Launching campaign...</div>';
+    setTimeout(startSend,1000);
+  }else{startSend();}
+}
+
+function startSend(){
+  if(isSending)return;
+  isSending=true;isPaused=false;sendStartTime=Date.now();
+  var btn=document.getElementById('send-btn');if(btn){btn.disabled=true;btn.innerHTML='Sending...';}
+  var pb=document.getElementById('pause-btn');if(pb)pb.style.display='inline-flex';
+  var sb=document.getElementById('stop-btn');if(sb)sb.style.display='inline-flex';
+  nav('live');
+  sendBatch=getCampLeads(true);
+  var limit=parseInt(getVal('c-batch')||'500');
+  sendBatch=sendBatch.slice(0,limit);
+  sendIdx=0;
+  window._ss=0;window._sf=0;window._srl={};
+  window._sSubj=getVal('c-subj');window._sBody=getVal('c-body');
+  window._sFn=getVal('c-fn')||cfg.fromName||'Zevitech Team';
+  window._sFe=getVal('c-fe')||cfg.fromEmail||'info@zevitech.com';
+  window._sRt=getVal('c-rt')||cfg.replyTo||'';
+  setTxt('big-sent','0');setTxt('big-fail','0');setTxt('big-rem',sendBatch.length);setTxt('big-eta','--');
+  setTxt('live-name',(TPLS[currentCamp]?TPLS[currentCamp].name:'')+ ' Campaign');
+  setTxt('live-sub','Preparing to send '+sendBatch.length.toLocaleString()+' emails...');
+  sendNextItem();
+}
+
+function sendNextItem(){
+  if(sendIdx>=sendBatch.length||!isSending){finishSend();return;}
+  if(isPaused){setTimeout(sendNextItem,500);return;}
+  var contact=sendBatch[sendIdx];
+  var pct=Math.round(((sendIdx+1)/sendBatch.length)*100);
+  var bb=document.getElementById('big-bar');if(bb)bb.style.width=pct+'%';
+  setTxt('big-pct',pct+'%');
+  setTxt('big-rem',sendBatch.length-sendIdx-1);
+  setTxt('live-sub','Sending to '+(contact.first_name||contact.company_name||contact.email)+' ('+(sendIdx+1)+' of '+sendBatch.length+')');
+  if(sendStartTime&&window._ss>0){
+    var elapsed=(Date.now()-sendStartTime)/1000;var rate=window._ss/elapsed;
+    var eta=rate>0?Math.ceil((sendBatch.length-sendIdx-1)/rate/60):'--';
+    setTxt('big-eta',eta);
+  }
+  var nd=getNextDom();var apiKey=cfg.apiKey,domain=cfg.domain||'zevitech.com',delay=2000;
+  if(nd){apiKey=nd.apiKey;domain=nd.name;delay=getEffDelay(nd);}
+  else if(!cfg.apiKey||!cfg.domain){
+    addEventEntry('failed',contact,domain,'No domain configured');
+    window._sf++;setTxt('big-fail',window._sf);sendIdx++;setTimeout(sendNextItem,100);return;
+  }
+  var dt=document.getElementById('live-dom-txt');
+  if(dt)dt.innerHTML='<strong style="color:var(--pr)">'+domain+'</strong> &mdash; '+(nd?(nd.sentToday||0)+' / '+getEffLimit(nd)+' sent today':'default domain');
+  var payload=JSON.stringify({apiKey:apiKey,domain:domain,fromEmail:window._sFe,fromName:window._sFn,replyTo:window._sRt,contacts:[contact],subject:window._sSubj,body:window._sBody});
+  var xhr=new XMLHttpRequest();
+  xhr.open('POST',cfg.serverUrl+'/send-emails',true);
+  xhr.setRequestHeader('Content-Type','application/json');
+  xhr.onreadystatechange=function(){
+    if(xhr.readyState!==4)return;
+    try{
+      var data=JSON.parse(xhr.responseText);var s=data.sent||0;var f=data.failed||0;
+      window._ss+=s;window._sf+=f;
+      if(s>0){
+        if(nd){nd.sentToday=(nd.sentToday||0)+s;}
+        window._srl[domain]=(window._srl[domain]||0)+s;
+        contact.status='contacted';contact.lastContacted=new Date().toISOString();
+        deliveryLog.push({email:contact.email,name:contact.first_name||contact.company_name||'',campaign:currentCamp,domain:domain,timestamp:new Date().toISOString(),status:'sent'});
+        addEventEntry('sent',contact,domain,'');
+      }else{
+        var err=(data.errors&&data.errors[0]&&data.errors[0].error)||'Send failed';
+        deliveryLog.push({email:contact.email,name:contact.first_name||contact.company_name||'',campaign:currentCamp,domain:domain,timestamp:new Date().toISOString(),status:'failed',error:err});
+        addEventEntry('failed',contact,domain,err);
+      }
+    }catch(ex){window._sf++;addEventEntry('failed',contact,domain,'Parse error: '+ex.message);}
+    setTxt('big-sent',window._ss);setTxt('big-fail',window._sf);
+    sendIdx++;setTimeout(sendNextItem,delay);
+  };
+  xhr.onerror=function(){
+    window._sf++;
+    deliveryLog.push({email:contact.email,name:contact.first_name||contact.company_name||'',campaign:currentCamp,domain:domain,timestamp:new Date().toISOString(),status:'failed',error:'Network error'});
+    addEventEntry('failed',contact,domain,'Network error');
+    setTxt('big-sent',window._ss);setTxt('big-fail',window._sf);
+    sendIdx++;setTimeout(sendNextItem,1000);
+  };
+  try{xhr.send(payload);}catch(ex){window._sf++;sendIdx++;setTimeout(sendNextItem,1000);}
+}
+
+function finishSend(){
+  var sent=window._ss||0,failed=window._sf||0;
+  rotLogs.push({date:new Date().toLocaleString(),campaign:currentCamp,domains:window._srl||{},sent:sent,failed:failed,total:sendBatch.length});
+  stats.sent+=sent;stats.failed+=failed;stats.campaigns++;
+  try{var hist=JSON.parse(localStorage.getItem('zv2_hist')||'[]');hist.unshift({date:new Date().toLocaleString(),campaign:currentCamp,subject:(window._sSubj||'').substring(0,55),sent:sent,failed:failed,total:sendBatch.length});localStorage.setItem('zv2_hist',JSON.stringify(hist.slice(0,100)));}catch(ex){}
+  saveAll();
+  setTxt('live-sub','Complete - '+sent.toLocaleString()+' sent, '+failed+' failed');
+  setTxt('big-pct','100%');
+  showAlert('c-alert','Campaign complete! '+sent.toLocaleString()+' emails sent'+(failed>0?', '+failed+' failed':''),'als');
+  isSending=false;isPaused=false;
+  var btn=document.getElementById('send-btn');if(btn){btn.disabled=false;btn.innerHTML='&#x1F680; Check &amp; Launch Campaign';}
+  var pb=document.getElementById('pause-btn');if(pb)pb.style.display='none';
+  var sb=document.getElementById('stop-btn');if(sb)sb.style.display='none';
+  updateUI();
+}
+
+function togglePause(){isPaused=!isPaused;var b=document.getElementById('pause-btn');if(b)b.innerHTML=isPaused?'&#x25B6; Resume':'&#x23F8; Pause';}
+function stopSend(){if(!confirm('Stop campaign?'))return;isSending=false;isPaused=false;sendIdx=sendBatch.length;finishSend();}
+
+function addEventEntry(type,contact,domain,error){
+  eventLog.unshift({type:type,contact:{first_name:contact.first_name||'',company_name:contact.company_name||'',email:contact.email||''},domain:domain,error:error,time:new Date().toISOString()});
+  if(eventLog.length>500)eventLog.pop();
+  try{localStorage.setItem('zv2_ev',JSON.stringify(eventLog.slice(0,200)));}catch(e){}
+  var lp=document.getElementById('pg-live');
+  if(lp&&lp.classList.contains('active'))renderEventLog();
+}
+
+function renderEventLog(){
+  var el=document.getElementById('event-log-body');if(!el)return;
+  var filter=document.getElementById('log-filter')?document.getElementById('log-filter').value:'';
+  var filtered=[];
+  for(var i=0;i<eventLog.length;i++){if(!filter||eventLog[i].type===filter)filtered.push(eventLog[i]);}
+  if(!filtered.length){el.innerHTML='<div style="text-align:center;padding:32px;color:var(--mu);font-size:13px">&#x1F4E1; No events yet</div>';return;}
+  var icMap={sent:'&#x2705;',failed:'&#x274C;',replied:'&#x1F4AC;'};
+  var bgMap={sent:'var(--gl)',failed:'var(--rl)',replied:'var(--ol)'};
+  var colMap={sent:'var(--gr2)',failed:'var(--re)',replied:'var(--or)'};
+  var h='';
+  for(var i=0;i<Math.min(filtered.length,100);i++){
+    var ev=filtered[i];var ic=icMap[ev.type]||'?';var bg=bgMap[ev.type]||'var(--sf)';var col=colMap[ev.type]||'var(--mu)';
+    h+='<div class="lf-item"><div class="lf-ico" style="background:'+bg+';color:'+col+'">'+ic+'</div>';
+    h+='<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(ev.contact.first_name||ev.contact.company_name||ev.contact.email||'')+'</div>';
+    h+='<div style="font-size:11px;color:var(--mu)">'+(ev.contact.email||'')+' &middot; '+(ev.domain||'')+(ev.error?' &middot; <span style="color:var(--re)">'+ev.error.substring(0,30)+'</span>':'')+'</div></div>';
+    h+='<div style="font-size:11px;color:var(--mu);flex-shrink:0">'+new Date(ev.time).toLocaleTimeString()+'</div>';
+    if(ev.type==='sent')h+='<button class="btn bou bxs" onclick="markReplied(\''+ev.contact.email+'\')">Reply</button>';
+    h+='</div>';
+  }
+  el.innerHTML=h;
+}
+
+function clearEventLog(){eventLog=[];try{localStorage.removeItem('zv2_ev');}catch(e){}renderEventLog();}
+function markReplied(email){for(var i=0;i<leads.length;i++){if(leads[i].email===email){leads[i].status='replied';saveAll();addEventEntry('replied',leads[i],'','');showAlert('c-alert','Marked as replied: '+email,'als');return;}}}
+
+function renderHistory(){
+  var hist=[];try{hist=JSON.parse(localStorage.getItem('zv2_hist')||'[]');}catch(e){}
+  var hl=document.getElementById('history-list');if(!hl)return;
+  var ts=0,tf=0;for(var i=0;i<hist.length;i++){ts+=hist[i].sent||0;tf+=hist[i].failed||0;}
+  setTxt('ht-camps',hist.length);setTxt('ht-sent',ts.toLocaleString());setTxt('ht-fail',tf.toLocaleString());setTxt('nv-hist',hist.length);
+  if(!hist.length){hl.innerHTML='<div style="text-align:center;padding:32px;color:var(--mu)">&#x1F4C5; No campaigns yet</div>';renderQuickStatus();return;}
+  var h='';
+  for(var i=0;i<hist.length;i++){
+    var hh=hist[i];
+    h+='<div style="display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:2px solid var(--bo)">';
+    h+='<div style="width:30px;height:30px;border-radius:8px;background:var(--pl);color:var(--pr);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0">'+(i+1)+'</div>';
+    h+='<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(hh.subject||'No subject')+'</div>';
+    h+='<div style="font-size:12px;color:var(--mu);margin-top:2px">'+hh.date+' &middot; <span class="tag '+(campColors[hh.campaign]||'tggy')+'">'+(hh.campaign||'')+'</span></div></div>';
+    h+='<span class="tag tgg">'+( hh.sent||0)+' sent</span>';
+    if(hh.failed>0)h+='<span class="tag tgr">'+hh.failed+' fail</span>';
+    h+='</div>';
+  }
+  hl.innerHTML=h;renderQuickStatus();
+}
+
+function renderQuickStatus(){
+  var el=document.getElementById('quick-status-list');if(!el)return;
+  var c=[];for(var i=0;i<leads.length;i++){var l=leads[i];if(l.lastContacted&&l.status!=='replied'&&l.status!=='won'&&l.status!=='lost')c.push(l);}
+  c=c.slice(0,20);
+  if(!c.length){el.innerHTML='<div style="text-align:center;padding:20px;color:var(--mu);font-size:13px">No leads contacted yet</div>';return;}
+  var h='';
+  for(var i=0;i<c.length;i++){
+    var l=c[i];
+    h+='<div style="display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:2px solid var(--bo);flex-wrap:wrap;gap:8px">';
+    h+='<div style="flex:1;min-width:120px"><div style="font-weight:700;font-size:13px">'+(l.first_name||l.company_name||l.email)+'</div><div style="font-size:12px;color:var(--mu)">'+(l.email||'')+'</div></div>';
+    h+='<span class="tag '+(campColors[l.campaign]||'tggy')+'">'+(l.campaign||'')+'</span>';
+    h+='<div style="display:flex;gap:6px"><button class="btn bgn bxs" onclick="quickStat(\''+l.email+'\',\'replied\')">Replied</button>';
+    h+='<button class="btn bou bxs" onclick="quickStat(\''+l.email+'\',\'interested\')">&#x1F525; Hot</button>';
+    h+='<button class="btn bre bxs" onclick="quickStat(\''+l.email+'\',\'lost\')">&#x274C;</button></div></div>';
+  }
+  el.innerHTML=h;
+}
+
+function quickStat(email,status){for(var i=0;i<leads.length;i++){if(leads[i].email===email){leads[i].status=status;saveAll();renderQuickStatus();renderHistory();showAlert('c-alert','Marked '+status+': '+email,'als');return;}}}
+function clearHistory(){if(!confirm('Clear all campaign history?'))return;try{localStorage.removeItem('zv2_hist');}catch(e){}renderHistory();}
+
+function loadReports(){
+  var al=document.getElementById('rep-alert');
+  var wu=document.getElementById('wh-url');if(wu)wu.textContent=cfg.serverUrl+'/webhooks/mailgun';
+  var xhr=new XMLHttpRequest();
+  xhr.open('GET',cfg.serverUrl+'/events',true);
+  xhr.onreadystatechange=function(){
+    if(xhr.readyState!==4)return;
+    try{serverEvents=JSON.parse(xhr.responseText);if(al)al.innerHTML='';}
+    catch(e){if(al)al.innerHTML='<div class="al ali">Showing local data only. Configure Mailgun webhook for full tracking.</div>';}
+    updateRepStats();
+  };
+  xhr.onerror=function(){if(al)al.innerHTML='<div class="al ali">Showing local data only.</div>';updateRepStats();};
+  try{xhr.send();}catch(e){if(al)al.innerHTML='<div class="al ali">Showing local data only.</div>';updateRepStats();}
+}
+
+function updateRepStats(){
+  var sent=0,failed=0;for(var i=0;i<deliveryLog.length;i++){if(deliveryLog[i].status==='sent')sent++;else failed++;}
+  var opens=(serverEvents.stats&&serverEvents.stats.totalOpens)||0;
+  var bounces=(serverEvents.bounces||[]).length;
+  setTxt('rp-sent',sent.toLocaleString());setTxt('rp-open',opens.toLocaleString());setTxt('rp-fail',failed.toLocaleString());setTxt('rp-bounce',bounces.toLocaleString());
+  renderDelTable();renderOpensTable();renderFailedTable();renderRotLogsTable();
+}
+
+function showRepTab(tab,el){
+  var ts=['del','opens','failed','rotlogs','webhook'];
+  for(var i=0;i<ts.length;i++){var e=document.getElementById('rt-'+ts[i]);if(e)e.style.display='none';}
+  var bs=document.querySelectorAll('.ttab');for(var i=0;i<bs.length;i++)bs[i].classList.remove('active');
+  var s=document.getElementById('rt-'+tab);if(s)s.style.display='block';if(el)el.classList.add('active');
+}
+
+function renderDelTable(){
+  var tb=document.getElementById('tb-del');if(!tb)return;
+  var rows=deliveryLog.slice(-200).reverse();
+  if(!rows.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--mu)">No delivery data yet - run a campaign first</td></tr>';return;}
+  var h='';for(var i=0;i<rows.length;i++){var r=rows[i];h+='<tr><td>'+new Date(r.timestamp).toLocaleTimeString()+'</td><td>'+(r.name||'')+'</td><td>'+(r.email||'')+'</td><td><span class="tag '+(campColors[r.campaign]||'tggy')+'">'+(r.campaign||'')+'</span></td><td><span class="tag '+(r.status==='sent'?'tgg':'tgr')+'">'+r.status+'</span></td></tr>';}
+  tb.innerHTML=h;
+}
+
+function renderOpensTable(){
+  var tb=document.getElementById('tb-opens');if(!tb)return;
+  var opens=(serverEvents.opens||[]).slice(-100).reverse();
+  if(!opens.length){tb.innerHTML='<tr><td colspan="3" style="text-align:center;padding:20px;color:var(--mu)">No opens tracked - setup Mailgun webhook first (see Webhook tab)</td></tr>';return;}
+  var h='';for(var i=0;i<opens.length;i++){var o=opens[i];h+='<tr><td>'+new Date(o.timestamp).toLocaleString()+'</td><td>'+(o.email||'')+'</td><td>'+(o.userAgent||'').substring(0,35)+'</td></tr>';}
+  tb.innerHTML=h;
+}
+
+function renderFailedTable(){
+  var tb=document.getElementById('tb-failed');if(!tb)return;
+  var failed=[];for(var i=0;i<deliveryLog.length;i++){if(deliveryLog[i].status==='failed')failed.push(deliveryLog[i]);}
+  failed=failed.slice(-200).reverse();
+  if(!failed.length){tb.innerHTML='<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--mu)">No failed emails - great job!</td></tr>';return;}
+  var h='';for(var i=0;i<failed.length;i++){var r=failed[i];h+='<tr><td>'+new Date(r.timestamp).toLocaleTimeString()+'</td><td>'+(r.name||'')+'</td><td>'+(r.email||'')+'</td><td style="color:var(--re);font-size:11px">'+((r.error||'').substring(0,40))+'</td></tr>';}
+  tb.innerHTML=h;
+}
+
+function renderRotLogsTable(){
+  var el=document.getElementById('rot-logs-body');if(!el)return;
+  if(!rotLogs.length){el.innerHTML='<div style="text-align:center;padding:28px;color:var(--mu)">No rotation logs yet - run a campaign first</div>';return;}
+  var h='';var logs=rotLogs.slice(-20).reverse();
+  for(var i=0;i<logs.length;i++){
+    var l=logs[i];
+    h+='<div style="border:2px solid var(--bo);border-radius:10px;padding:13px;margin-bottom:10px">';
+    h+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:7px">';
+    h+='<div style="font-weight:700;font-size:13px">'+l.date+' &middot; <span class="tag '+(campColors[l.campaign]||'tggy')+'">'+(l.campaign||'general')+'</span></div>';
+    h+='<div style="display:flex;gap:6px"><span class="tag tgg">'+l.sent+' sent</span>'+(l.failed>0?'<span class="tag tgr">'+l.failed+' fail</span>':'')+'</div></div>';
+    h+='<div style="display:flex;flex-wrap:wrap;gap:6px">';
+    var doms=l.domains||{};for(var k in doms){if(doms.hasOwnProperty(k))h+='<span style="background:var(--pl);color:var(--pr);border-radius:5px;padding:3px 9px;font-size:12px;font-family:var(--mo)">'+k.split('.')[0]+': '+doms[k]+'</span>';}
+    h+='</div></div>';
+  }
+  el.innerHTML=h;
+}
+
+function exportFailed(){
+  var failed=[];for(var i=0;i<deliveryLog.length;i++){if(deliveryLog[i].status==='failed')failed.push(deliveryLog[i]);}
+  if(!failed.length){showAlert('rep-alert','No failed emails to export','ali');return;}
+  var csv='timestamp,name,email,campaign,error\n';
+  for(var i=0;i<failed.length;i++){var r=failed[i];csv+='"'+r.timestamp+'","'+(r.name||'')+'","'+(r.email||'')+'","'+(r.campaign||'')+'","'+((r.error||'').replace(/"/g,"'"))+'"\n';}
+  dlFile(csv,'zevitech_failed.csv','text/csv');
+}
+
+function fillSettings(){
+  setVal('s-apikey',cfg.apiKey||'');setVal('s-domain',cfg.domain||'zevitech.com');
+  setVal('s-server',cfg.serverUrl||'https://email-production-1729.up.railway.app');
+  setVal('s-fname',cfg.fromName||'');setVal('s-femail',cfg.fromEmail||'');
+  setVal('s-replyto',cfg.replyTo||'');setVal('s-phone',cfg.phone||'');setVal('s-portfolio',cfg.portfolio||'');
+}
+
+function autoSave(){
+  var ids=['s-apikey','s-domain','s-server','s-fname','s-femail','s-replyto','s-phone','s-portfolio'];
+  var keys=['apiKey','domain','serverUrl','fromName','fromEmail','replyTo','phone','portfolio'];
+  for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)cfg[keys[i]]=el.value;else if(el)cfg[keys[i]]=el.value;}
+  saveAll();updateUI();
+}
+
+function saveSettings(){autoSave();showAlert('set-alert','Settings saved successfully!','als');}
+
+function testServer(){
+  showAlert('set-alert','Testing connection...','ali');
+  var url=(document.getElementById('s-server')?document.getElementById('s-server').value:'')||cfg.serverUrl;
+  var xhr=new XMLHttpRequest();
+  xhr.open('GET',url+'/health',true);
+  xhr.onreadystatechange=function(){
+    if(xhr.readyState!==4)return;
+    try{var d=JSON.parse(xhr.responseText);showAlert('set-alert','Connected: '+(d.message||'Server is running!'),'als');}
+    catch(e){showAlert('set-alert','Server is responding!','als');}
+  };
+  xhr.onerror=function(){showAlert('set-alert','Cannot connect - check Railway server URL','ale');};
+  try{xhr.send();}catch(e){showAlert('set-alert','Connection error: '+e.message,'ale');}
+}
+
+function saveTwilio(){
+  cfg.twilio={sid:getVal('tw-sid'),token:getVal('tw-tok'),phone:getVal('tw-ph')};
+  saveAll();showAlert('sms-alert','Twilio credentials saved permanently!','als');
+}
+
+function toggleTog(el){el.classList.toggle('on');autoSave();}
+
+function clearAllData(){
+  if(!confirm('Clear ALL data? This cannot be undone.'))return;
+  try{localStorage.clear();}catch(e){}
+  leads=[];domains=[];dncList=[];deliveryLog=[];eventLog=[];rotLogs=[];
+  stats={sent:0,failed:0,campaigns:0};
+  cfg={apiKey:'',domain:'zevitech.com',serverUrl:'https://email-production-1729.up.railway.app',fromName:'',fromEmail:'',replyTo:'',phone:'',portfolio:'https://zevitech.com/portfolio'};
+  updateUI();
+  showAlert('c-alert','All data has been cleared','ali');
+}
+
+function showAlert(id,msg,cls){
+  var el=document.getElementById(id);if(!el)return;
+  var icons={als:'&#x2705;',ale:'&#x274C;',ali:'&#x2139;',alw:'&#x26A0;'};
+  el.innerHTML='<div class="al '+cls+'">'+icons[cls]+'<div>'+msg+'</div></div>';
+  if(cls==='als')setTimeout(function(){try{el.innerHTML='';}catch(e){}},6000);
+}
+
+function setTxt(id,v){var el=document.getElementById(id);if(el)el.textContent=v;}
+function getVal(id){var el=document.getElementById(id);return el?el.value:'';}
+function setVal(id,v){var el=document.getElementById(id);if(el)el.value=v;}
+function dlFile(c,f,t){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:t}));a.download=f;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);},100);}
+
+// INIT
+try{
+  loadAll();
+  updateUI();
+  if(leads.length>0)updateLeadsPage();
+  renderDomains();
+  renderDNC();
+  renderEventLog();
+  renderHistory();
+  loadTemplate();
+}catch(initErr){console.warn('Init warning:',initErr);}
+</script>
+</body>
+</html>
