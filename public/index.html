@@ -166,7 +166,7 @@ textarea.fi{resize:vertical;min-height:180px;font-family:var(--mo);font-size:13p
 
 /* TABLE */
 .tw{overflow:auto;border-radius:var(--r8);border:2px solid var(--bo)}
-.mh2{max-height:280px}.mh3{max-height:380px}
+.mh2{max-height:600px}.mh3{max-height:380px}
 table{width:100%;border-collapse:collapse;font-size:12px}
 th{background:var(--sf);padding:9px 11px;text-align:left;color:var(--t2);border-bottom:2px solid var(--bo);position:sticky;top:0;white-space:nowrap;font-weight:700;text-transform:uppercase;font-size:10px;letter-spacing:.4px}
 td{padding:8px 11px;border-bottom:1px solid var(--bo);color:var(--tx);white-space:nowrap;font-family:var(--mo);font-size:12px}
@@ -426,7 +426,7 @@ tr:last-child td{border-bottom:none}
 
 <!-- ======== DOMAINS ======== -->
 <div class="pg" id="pg-domains">
-  <div class="ph"><div><div class="pt">Domain Rotation &#x1F310;</div><div class="ps">Auto-warmup &middot; 70% daily limit &middot; Smart delay per domain</div></div><button class="btn bp" onclick="toggleAddDom()">&#x2795; Add Domain</button></div>
+  <div class="ph"><div><div class="pt">Domain Rotation &#x1F310;</div><div class="ps">Fixed daily limits &middot; Smart delay &middot; Edit anytime</div></div><button class="btn bp" onclick="toggleAddDom()">&#x2795; Add Domain</button></div>
   <div id="dom-alert" style="margin-bottom:12px"></div>
   <div class="card" id="add-dom-form" style="display:none">
     <div class="card-title">Add Domain / Subdomain</div>
@@ -434,8 +434,6 @@ tr:last-child td{border-bottom:none}
       <div class="fr"><label class="fl">Domain Name</label><input class="fi" id="nd-name" placeholder="mail1.zevitech.com"></div>
       <div class="fr"><label class="fl">Mailgun API Key</label><input class="fi" type="password" id="nd-key" placeholder="key-xxxxxxxx"></div>
       <div class="fr"><label class="fl">Domain Type</label><select class="fi" id="nd-type"><option value="sub">Subdomain - 1,400/day max</option><option value="main">Main Domain - 2,100/day max</option><option value="new">New Domain - start 50/day</option></select></div>
-      <div class="fr"><label class="fl">Auto-Warmup</label><select class="fi" id="nd-warmup"><option value="yes">Yes - increase automatically each week</option><option value="no">No - fixed limit</option></select></div>
-      <div class="fr"><label class="fl">Warmup Start Date</label><input class="fi" type="date" id="nd-start"></div>
       <div class="fr"><label class="fl">Delay Between Emails</label><select class="fi" id="nd-delay"><option value="120">120s - Week 1 (new domain)</option><option value="60">60s - Week 2</option><option value="30">30s - Week 3</option><option value="20">20s - Week 4</option><option value="15" selected>15s - Recommended</option><option value="10">10s - Fast (warmed domain)</option></select></div>
     </div>
     <div style="display:flex;gap:8px"><button class="btn bp" onclick="addDomain()">&#x2795; Add Domain</button><button class="btn bou" onclick="document.getElementById('add-dom-form').style.display='none'">Cancel</button></div>
@@ -593,7 +591,7 @@ tr:last-child td{border-bottom:none}
 var leads=[],domains=[],dncList=[],deliveryLog=[],eventLog=[],rotLogs=[];
 var currentCamp='shopify',isSending=false,isPaused=false,sendStartTime=null,sendIdx=0,sendBatch=[];
 var serverEvents={opens:[],bounces:[],stats:{}};
-var cfg={apiKey:'',domain:'zevitech.com',serverUrl:'https://email-production-1729.up.railway.app',fromName:'',fromEmail:'',replyTo:'',phone:'',portfolio:'https://zevitech.com/portfolio'};
+var cfg={apiKey:'',domain:'zevitech.com',serverUrl:'https://zevitech-design-lead-production.up.railway.app',fromName:'',fromEmail:'',replyTo:'',phone:'',portfolio:'https://zevitech.com/portfolio'};
 var stats={sent:0,failed:0,campaigns:0};
 
 var TPLS={
@@ -741,7 +739,7 @@ function updateLeadsPage(){
     for(var i=0;i<leads.length;i++){if(leads[i].email&&leads[i].email.indexOf('@')>-1)em++;if(leads[i].phone&&leads[i].phone.length>9)ph++;}
     setTxt('ls-email',em.toLocaleString());
     setTxt('ls-phone',ph.toLocaleString());
-    renderLeadsTable(leads.slice(0,15));
+    renderLeadsTable(leads);
   }else{
     if(sr)sr.style.display='none';
     if(tc)tc.style.display='none';
@@ -758,7 +756,7 @@ function renderLeadsTable(rows){
     var r=rows[i];
     h+='<tr><td>'+(r.first_name||'')+'</td><td>'+((r.company_name||'').substring(0,20))+'</td><td>'+((r.email||'').substring(0,28))+'</td><td><span class="tag '+(campColors[r.campaign]||'tggy')+'">'+(r.campaign||'none')+'</span></td><td><span class="tag '+sTag(r.status)+'">'+(r.status||'new')+'</span></td></tr>';
   }
-  h+='</tbody></table></div><div style="font-size:12px;color:var(--mu);margin-top:7px">Showing '+rows.length+' of '+leads.length.toLocaleString()+' saved leads</div>';
+  h+='</tbody></table></div><div style="font-size:12px;color:var(--mu);margin-top:7px">Showing all '+leads.length.toLocaleString()+' leads</div>';
   el.innerHTML=h;
 }
 
@@ -819,10 +817,10 @@ function rmDNC(i){dncList.splice(i,1);saveAll();renderDNC();updateUI();}
 function exportDNC(){var csv='email,reason\n';for(var i=0;i<dncList.length;i++)csv+=dncList[i].email+','+(dncList[i].reason||'')+'\n';dlFile(csv,'zevitech_dnc.csv','text/csv');}
 
 function getWarmup(sd){if(!sd)return null;var d=Math.floor((new Date()-new Date(sd))/(1000*60*60*24));var w=Math.min(Math.floor(d/7)+1,6);for(var i=0;i<WARMUP.length;i++){if(WARMUP[i].w===w)return WARMUP[i];}return WARMUP[WARMUP.length-1];}
-function getEffLimit(d){if(d.warmup==='yes'&&d.startDate){var w=getWarmup(d.startDate);return w?w.l:d.limit;}return d.limit;}
-function getEffDelay(d){if(d.warmup==='yes'&&d.startDate){var w=getWarmup(d.startDate);return w?w.d*1000:d.delay*1000;}return d.delay*1000;}
+function getEffLimit(d){return d.limit||1400;}
+function getEffDelay(d){return (d.delay||15)*1000;}
 
-function toggleAddDom(){var f=document.getElementById('add-dom-form');if(!f)return;f.style.display=f.style.display==='none'?'block':'none';var sd=document.getElementById('nd-start');if(sd&&!sd.value)sd.value=new Date().toISOString().split('T')[0];}
+function toggleAddDom(){var f=document.getElementById('add-dom-form');if(!f)return;f.style.display=f.style.display==='none'?'block':'none';}
 
 function addDomain(){
   var name=(document.getElementById('nd-name').value||'').trim();
@@ -830,12 +828,17 @@ function addDomain(){
   if(!name){showDomAlert('Enter a domain name','ale');return;}
   if(!key){showDomAlert('Enter Mailgun API key for this domain','ale');return;}
   for(var i=0;i<domains.length;i++){if(domains[i].name===name){showDomAlert('Domain already added','ale');return;}}
-  var lims={sub:1400,main:2100,new:50};var t=document.getElementById('nd-type').value;
-  domains.push({name:name,apiKey:key,limit:lims[t]||1400,sentToday:0,lastReset:new Date().toDateString(),delay:parseInt(document.getElementById('nd-delay').value||'15'),warmup:document.getElementById('nd-warmup').value||'yes',startDate:document.getElementById('nd-start').value||new Date().toISOString().split('T')[0],active:true});
+  var typeEl=document.getElementById('nd-type');
+  var delayEl=document.getElementById('nd-delay');
+  var t=typeEl?typeEl.value:'sub';
+  var dl=delayEl?parseInt(delayEl.value):15;
+  var lims={sub:1400,main:2100,new:50};
+  var lim=lims[t]||1400;
+  domains.push({name:name,apiKey:key,limit:lim,sentToday:0,lastReset:new Date().toDateString(),delay:dl,warmup:'no',startDate:'',active:true,type:t});
   saveAll();renderDomains();updateUI();
   document.getElementById('nd-name').value='';document.getElementById('nd-key').value='';
   document.getElementById('add-dom-form').style.display='none';
-  showDomAlert('Domain added: '+name,'als');
+  showDomAlert('Added: '+name+' &mdash; '+lim.toLocaleString()+'/day, '+dl+'s delay','als');
 }
 
 function removeDom(i){if(!confirm('Remove '+domains[i].name+'?'))return;domains.splice(i,1);saveAll();renderDomains();updateUI();}
@@ -1279,7 +1282,7 @@ function clearAllData(){
   try{localStorage.clear();}catch(e){}
   leads=[];domains=[];dncList=[];deliveryLog=[];eventLog=[];rotLogs=[];
   stats={sent:0,failed:0,campaigns:0};
-  cfg={apiKey:'',domain:'zevitech.com',serverUrl:'https://email-production-1729.up.railway.app',fromName:'',fromEmail:'',replyTo:'',phone:'',portfolio:'https://zevitech.com/portfolio'};
+  cfg={apiKey:'',domain:'zevitech.com',serverUrl:'https://zevitech-design-lead-production.up.railway.app',fromName:'',fromEmail:'',replyTo:'',phone:'',portfolio:'https://zevitech.com/portfolio'};
   updateUI();
   showAlert('c-alert','All data has been cleared','ali');
 }
@@ -1296,6 +1299,13 @@ function getVal(id){var el=document.getElementById(id);return el?el.value:'';}
 function setVal(id,v){var el=document.getElementById(id);if(el)el.value=v;}
 function dlFile(c,f,t){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:t}));a.download=f;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);},100);}
 
+
+var _edi=-1;
+function openEditDom(i){var d=domains[i];if(!d)return;_edi=i;setVal('ed-name',d.name);setVal('ed-key','');var te=document.getElementById('ed-type');if(te)te.value=d.type||'sub';setVal('ed-limit',d.limit||1400);var de=document.getElementById('ed-delay');if(de){var opts=[10,15,20,30,60,120];var cl=opts.reduce(function(a,b){return Math.abs(b-(d.delay||15))<Math.abs(a-(d.delay||15))?b:a;});de.value=cl;}var m=document.getElementById('edit-dom-modal');if(m)m.style.display='flex';}
+function closeEditDom(){var m=document.getElementById('edit-dom-modal');if(m)m.style.display='none';_edi=-1;}
+function syncEditLimit(){var te=document.getElementById('ed-type');var le=document.getElementById('ed-limit');if(!te||!le)return;var lims={sub:1400,main:2100,new:50};le.value=lims[te.value]||1400;}
+function saveEditDom(){var i=_edi;if(i<0||i>=domains.length)return;var key=(getVal('ed-key')||'').trim();var te=document.getElementById('ed-type');var de=document.getElementById('ed-delay');var le=document.getElementById('ed-limit');if(key)domains[i].apiKey=key;if(te)domains[i].type=te.value;if(de)domains[i].delay=parseInt(de.value);if(le&&le.value)domains[i].limit=parseInt(le.value)||domains[i].limit;saveAll();renderDomains();updateUI();closeEditDom();showDomAlert('Updated: '+domains[i].name+' &mdash; '+domains[i].limit.toLocaleString()+'/day, '+domains[i].delay+'s','als');}
+
 // INIT
 try{
   loadAll();
@@ -1308,5 +1318,19 @@ try{
   loadTemplate();
 }catch(initErr){console.warn('Init warning:',initErr);}
 </script>
+
+<div id="edit-dom-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:16px;padding:24px;max-width:520px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div style="font-size:16px;font-weight:800">&#x270F;&#xFE0F; Edit Domain</div><button class="btn bou bxs" onclick="closeEditDom()">&#x2715;</button></div>
+    <div class="fr"><label class="fl">Domain Name</label><input class="fi" id="ed-name" readonly style="opacity:.6;cursor:not-allowed;background:#f7f8ff"></div>
+    <div class="fr"><label class="fl">Mailgun API Key (leave blank to keep current)</label><input class="fi" type="password" id="ed-key" placeholder="key-xxxxxxxx"></div>
+    <div class="g2">
+      <div class="fr"><label class="fl">Domain Type</label><select class="fi" id="ed-type" onchange="syncEditLimit()"><option value="sub">Subdomain - 1,400/day</option><option value="main">Main Domain - 2,100/day</option><option value="new">New Domain - 50/day</option></select></div>
+      <div class="fr"><label class="fl">Daily Limit</label><input class="fi" type="number" id="ed-limit" placeholder="1400" min="1" max="10000"></div>
+    </div>
+    <div class="fr"><label class="fl">Delay Between Emails (seconds)</label><select class="fi" id="ed-delay"><option value="10">10s - Fast</option><option value="15">15s - Recommended</option><option value="20">20s - Safe</option><option value="30">30s - Conservative</option><option value="60">60s - Slow</option><option value="120">120s - Maximum safe</option></select></div>
+    <div style="display:flex;gap:9px"><button class="btn bgn" onclick="saveEditDom()" style="flex:1">&#x1F4BE; Save Changes</button><button class="btn bou" onclick="closeEditDom()">Cancel</button></div>
+  </div>
+</div>
 </body>
 </html>

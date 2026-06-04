@@ -76,7 +76,7 @@ app.post('/send-emails', async (req, res) => {
     // Personalize subject and body
     let pSubject = subject || '';
     let pBody = body || '';
-    const keys = Object.keys(contact);
+    const keys = Object.keys(contact);  
     for (let i = 0; i < keys.length; i++) {
       const re = new RegExp('{{' + keys[i] + '}}', 'g');
       pSubject = pSubject.replace(re, contact[keys[i]] || '');
