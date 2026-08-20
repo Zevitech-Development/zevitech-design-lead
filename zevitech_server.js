@@ -83,9 +83,6 @@ app.post('/send-emails', async (req, res) => {
       pBody = pBody.replace(re, contact[keys[i]] || '');
     }
 
-    // Unsubscribe footer
-    pBody += '\n\n---\nTo unsubscribe reply with UNSUBSCRIBE in the subject line.\nZevitech | zevitech.com';
-
     const msgData = {
       from: (fromName ? fromName + ' <' + fromEmail + '>' : fromEmail),
       to: contact.email,
